@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!--favicon-->
+<title>{{panel_title}} — {{nome}}</title>
+<style>
+{{stile}}
+</style>
+</head>
+<body>
+<!--personaggio:sprite-->
+<div class="y-page">
+<header>
+  <div class="y-topbar">
+    <div class="y-brand"><!--personaggio:head--><span>{{marchio}}</span></div>
+    <form class="y-lang" method="post" action="/imposta?t={{token}}" aria-label="{{lang_switch}}">
+      <input type="hidden" name="azione" value="imposta">
+      {{lingue}}
+    </form>
+  </div>
+  <h1>{{panel_title}}</h1>
+  <p class="y-muted">{{label_project}}: <strong>{{nome}}</strong> · {{label_folder}}: <code>{{cartella}}</code></p>
+  <p class="y-muted">{{header_note}}</p>
+</header>
+
+<section id="esito" class="y-card y-card--flat">
+  <h2>{{result}}</h2>
+  {{esito}}
+</section>
+
+<div class="y-tabs">
+  <input type="radio" name="scheda" id="scheda-impostazioni" class="y-tab-input" checked>
+  <input type="radio" name="scheda" id="scheda-pagella" class="y-tab-input"{{scheda_pagella}}>
+  <input type="radio" name="scheda" id="scheda-allineamento" class="y-tab-input">
+  <input type="radio" name="scheda" id="scheda-metodo" class="y-tab-input">
+  <nav class="y-tabs-bar" aria-label="{{tabs_label}}">
+    <label class="y-tab" for="scheda-impostazioni">{{tab_settings}}</label>
+    <label class="y-tab" for="scheda-pagella">{{tab_pagella}}</label>
+    <label class="y-tab" for="scheda-allineamento">{{tab_alignment}}</label>
+    <label class="y-tab" for="scheda-metodo">{{tab_metodo}}</label>
+  </nav>
+  <div class="y-tabs-body">
+
+<section id="impostazioni" class="y-card y-tab-panel">
+  <h2>{{tab_settings}}</h2>
+  <p>{{settings_note}}</p>
+  <details class="y-details">
+    <summary>{{settings_summary}}</summary>
+    <ul class="y-list righe">{{righe}}</ul>
+  </details>
+  <form method="post" action="/imposta?t={{token}}">
+    <input type="hidden" name="azione" value="imposta">
+    <h3 class="y-sezione">{{section_base}}</h3>
+    <div class="y-campi">
+      {{campi}}
+    </div>
+    <details class="y-details y-avanzate">
+      <summary>{{section_advanced}}</summary>
+      <div class="y-campi">
+        {{campi_avanzate}}
+      </div>
+      <p class="y-muted">{{census_note}}</p>
+      <button class="y-btn y-btn--secondary" type="submit" form="censimento">{{census_button}}</button>
+    </details>
+    <button class="y-btn" type="submit">{{button_save}}</button>
+  </form>
+  <form id="censimento" method="post" action="/censimento?t={{token}}">
+    <input type="hidden" name="azione" value="censimento">
+  </form>
+  <p class="y-muted">{{settings_write_note}}</p>
+</section>
+
+<section id="pagella" class="y-card y-tab-panel">
+  <h2>{{tab_pagella}}</h2>
+  <p>{{pagella_note}}</p>
+  {{pagella}}
+</section>
+
+<section id="allineamento" class="y-card y-tab-panel">
+  <h2>{{tab_alignment}}</h2>
+  <p>{{alignment_note}}</p>
+  <form method="post" action="/allinea?t={{token}}">
+    <input type="hidden" name="azione" value="anteprima">
+    <button class="y-btn y-btn--secondary" type="submit">{{button_preview}}</button>
+  </form>
+  <form method="post" action="/allinea?t={{token}}">
+    <input type="hidden" name="azione" value="conferma">
+    <button class="y-btn conferma" type="submit">{{button_confirm}}</button>
+  </form>
+  <details class="y-details">
+    <summary>{{uninstall_title}}</summary>
+    <p>{{uninstall_note}}</p>
+    <form method="post" action="/disinstalla?t={{token}}">
+      <p><label><input type="checkbox" name="memoria" value="tutte"> {{uninstall_memory}}</label></p>
+      <button class="y-btn y-btn--secondary" type="submit" name="azione" value="anteprima">{{uninstall_preview}}</button>
+      <button class="y-btn conferma" type="submit" name="azione" value="conferma">{{uninstall_confirm}}</button>
+      <button class="y-btn y-btn--secondary" type="submit" name="azione" value="rimetti">{{uninstall_restore}}</button>
+    </form>
+  </details>
+</section>
+
+<section id="metodo" class="y-card y-tab-panel">
+  <h2>{{tab_metodo}}</h2>
+  <p class="y-muted">{{metodo_note}}</p>
+  <h3>{{heading_instructions}}</h3>
+  <pre class="y-pre">{{istruzioni}}</pre>
+  <h3>{{heading_usage}}</h3>
+  <pre class="y-pre">{{uso}}</pre>
+  <h3>{{heading_manual}}</h3>
+  <p>{{manuale}}</p>
+  <h3>{{heading_commands}}</h3>
+  <ul class="y-list">{{comandi}}</ul>
+  <h3>{{heading_skills}}</h3>
+  <ul class="y-list">{{skill}}</ul>
+  <h3>{{heading_connectors}}</h3>
+  <p class="y-muted">{{connectors_note}}</p>
+</section>
+
+  </div>
+</div>
+
+<footer>
+  <p class="y-muted">{{footer}}</p>
+</footer>
+</div>
+</body>
+</html>

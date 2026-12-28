@@ -1,0 +1,49 @@
+{
+  "_nota": "Indice del manuale del Metodo Yaoki (D.1), approvato dal pilota il 19/10/2026. Solo file della copia pubblica (D.6). Lo legge _infra/metodo/gen_manuale.py.",
+  "titolo": "Metodo Yaoki — Manuale",
+  "autore": "Amar Amoretti",
+  "parti": [
+    {
+      "titolo": "Cos'è",
+      "capitoli": [
+        {"titolo": "Introduzione e installazione", "file": ["README.md"]},
+        {"titolo": "Il nucleo", "file": ["AGENTS.md"]},
+        {"titolo": "Il principio ALCOA", "file": ["_docs/ALCOA.md"]}
+      ]
+    },
+    {
+      "titolo": "Come si lavora",
+      "capitoli": [
+        {"titolo": "Sessione e memoria", "file": ["_docs/metodo/sessione-memoria/SKILL.md"]},
+        {"titolo": "La Regia", "file": ["_docs/metodo/regia/SKILL.md"]},
+        {"titolo": "Il lavoro su un punto e le prove", "file": ["_docs/metodo/lavoro/SKILL.md"]},
+        {"titolo": "Collaborare con altre IA", "file": ["_docs/metodo/collaborazione-ia/SKILL.md"]}
+      ]
+    },
+    {
+      "titolo": "Codice e qualità",
+      "capitoli": [
+        {"titolo": "Kernel e FLA", "file": ["_docs/metodo/kernel-fla/SKILL.md", "KERNEL.md"]},
+        {"titolo": "Standard del codice", "file": ["_docs/metodo/standard-codice/SKILL.md"]},
+        {"titolo": "Interfacce", "file": ["_docs/metodo/ux/SKILL.md"]},
+        {"titolo": "Pagine pubbliche (SEO)", "file": ["_docs/metodo/seo/SKILL.md"]}
+      ]
+    },
+    {
+      "titolo": "Progetti e produzione",
+      "capitoli": [
+        {"titolo": "Struttura di cartelle e documenti", "file": ["_docs/metodo/struttura/SKILL.md"]},
+        {"titolo": "Un progetto nuovo", "file": ["_docs/metodo/nuovo-progetto/SKILL.md"]},
+        {"titolo": "Produzione", "file": ["_docs/metodo/operazioni/SKILL.md"]},
+        {"titolo": "Sicurezza", "file": ["_docs/metodo/sicurezza/SKILL.md"]},
+        {"titolo": "Documentazione e decisioni", "file": ["_docs/metodo/documentazione/SKILL.md"]}
+      ]
+    }
+  ],
+  "appendici": [
+    {"titolo": "FLA, testo completo", "file": ["_docs/FLA.md"]},
+    {"titolo": "Modello di brief per IA esterne", "file": ["_docs/metodo/collaborazione-ia/BRIEF.md"]},
+    {"titolo": "Licenza", "file": ["LICENSE"]},
+    {"titolo": "Avvio con myaoki.py", "file": [], "testo": "Lo script `_infra/metodo/myaoki.py` (punto N.15) apre il Piano del progetto in cui sei e allinea le copie del Metodo; si lancia con `/myaoki` o con il comando scritto nel README."}
+  ]
+}

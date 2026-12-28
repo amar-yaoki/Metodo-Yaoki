@@ -1,0 +1,519 @@
+{
+ "nota": "N.1 Metodo Yaoki R04: ogni riga non vuota del vecchio CLAUDE.md globale (archiviato intero) ha un posto in un file vivo, riconosciuto da 'frase'. Controllo: py _infra/metodo/controlla_mappa.py",
+ "originale": "_docs/archive/R03-12_10_2026/CLAUDE.md",
+ "unita": [
+  {
+   "nome": "intestazione, scopo e revisioni",
+   "righe": [
+    1,
+    8
+   ],
+   "dove": "_docs/archive/INDEX.md",
+   "frase": "perdita di contesto"
+  },
+  {
+   "nome": "titolo regole universali",
+   "righe": [
+    12,
+    12
+   ],
+   "dove": "AGENTS.md",
+   "frase": "Nucleo \\(caricato sempre"
+  },
+  {
+   "nome": "0 ALCOA",
+   "righe": [
+    14,
+    18
+   ],
+   "dove": "_docs/ALCOA.md",
+   "frase": "Attributable"
+  },
+  {
+   "nome": "0 ALCOA base di FLA (nucleo)",
+   "righe": [
+    18,
+    18
+   ],
+   "dove": "AGENTS.md",
+   "frase": "Principio: ALCOA"
+  },
+  {
+   "nome": "1 FLA",
+   "righe": [
+    20,
+    22
+   ],
+   "dove": "_docs/FLA.md",
+   "frase": "Functional Layered Architecture"
+  },
+  {
+   "nome": "2 standard di codice",
+   "righe": [
+    24,
+    26
+   ],
+   "dove": "_docs/metodo/standard-codice/SKILL.md",
+   "frase": "(?i)controller"
+  },
+  {
+   "nome": "3 struttura cartelle",
+   "righe": [
+    28,
+    30
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "Struttura progetto singolo"
+  },
+  {
+   "nome": "4 naming documenti",
+   "righe": [
+    32,
+    34
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "<TIPO>-<PROGETTO>-R"
+  },
+  {
+   "nome": "4 vecchi si archiviano",
+   "righe": [
+    34,
+    34
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "(?i)archivi"
+  },
+  {
+   "nome": "5 memoria e backup",
+   "righe": [
+    36,
+    38
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "_backup-claude-memory"
+  },
+  {
+   "nome": "6 interscambio tra IA",
+   "righe": [
+    40,
+    43
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "_interchange-archive"
+  },
+  {
+   "nome": "7 livello 4 .claude/",
+   "righe": [
+    45,
+    70
+   ],
+   "dove": "_docs/metodo/documentazione/SKILL.md",
+   "frase": "Quando crearlo:\\*\\* quando il progetto supera ~20 file"
+  },
+  {
+   "nome": "8 tre stati e criterio",
+   "righe": [
+    72,
+    75
+   ],
+   "dove": "_docs/metodo/lavoro/SKILL.md",
+   "frase": "`in\\ lavorazione`\\ \\|\\ AI"
+  },
+  {
+   "nome": "8 bug: test che prima falliva",
+   "righe": [
+    75,
+    75
+   ],
+   "dove": "_docs/metodo/lavoro/SKILL.md",
+   "frase": "(?i)prima fallisc|prima falliva|fallisce prima"
+  },
+  {
+   "nome": "8 non ridisegnare UI",
+   "righe": [
+    76,
+    76
+   ],
+   "dove": "_docs/metodo/lavoro/SKILL.md",
+   "frase": "(?i)ridisegn"
+  },
+  {
+   "nome": "8 una sola IA per modulo",
+   "righe": [
+    76,
+    76
+   ],
+   "dove": "_docs/metodo/lavoro/SKILL.md",
+   "frase": "Una sola AI alla volta per modulo"
+  },
+  {
+   "nome": "8 niente completato/100% (nucleo)",
+   "righe": [
+    77,
+    77
+   ],
+   "dove": "AGENTS.md",
+   "frase": "completato/risolto/100%"
+  },
+  {
+   "nome": "8 test di flusso",
+   "righe": [
+    78,
+    78
+   ],
+   "dove": "_docs/metodo/lavoro/SKILL.md",
+   "frase": "Test di flusso obbligatori"
+  },
+  {
+   "nome": "9 deploy unico e verifica post-deploy",
+   "righe": [
+    80,
+    82
+   ],
+   "dove": "_docs/metodo/operazioni/SKILL.md",
+   "frase": "post-deploy"
+  },
+  {
+   "nome": "9 controllo automatico e incidenti",
+   "righe": [
+    83,
+    83
+   ],
+   "dove": "_docs/metodo/operazioni/SKILL.md",
+   "frase": "(?i)incident"
+  },
+  {
+   "nome": "10 sicurezza: isolamento, cliente, segreti",
+   "righe": [
+    85,
+    87
+   ],
+   "dove": "_docs/metodo/sicurezza/SKILL.md",
+   "frase": "singolo cliente"
+  },
+  {
+   "nome": "10 2FA, backup cifrati, dati non fidati",
+   "righe": [
+    88,
+    88
+   ],
+   "dove": "_docs/metodo/sicurezza/SKILL.md",
+   "frase": "2FA"
+  },
+  {
+   "nome": "11 generato da script, manuale, memorie",
+   "righe": [
+    90,
+    93
+   ],
+   "dove": "_docs/metodo/documentazione/SKILL.md",
+   "frase": "(?i)generat"
+  },
+  {
+   "nome": "11 memorie senza numeri",
+   "righe": [
+    93,
+    93
+   ],
+   "dove": "_docs/metodo/documentazione/SKILL.md",
+   "frase": "numeri che cambiano"
+  },
+  {
+   "nome": "12 ADR",
+   "righe": [
+    95,
+    97
+   ],
+   "dove": "_docs/metodo/documentazione/SKILL.md",
+   "frase": "(?i)ADR"
+  },
+  {
+   "nome": "13 repository documentale",
+   "righe": [
+    99,
+    106
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "Repository documentale \\(decisione 07/10/2026\\)"
+  },
+  {
+   "nome": "13 PC rotto",
+   "righe": [
+    106,
+    106
+   ],
+   "dove": "_docs/metodo/struttura/SKILL.md",
+   "frase": "PC rotto"
+  },
+  {
+   "nome": "14 regia una per progetto",
+   "righe": [
+    108,
+    110
+   ],
+   "dove": "_docs/metodo/regia/SKILL.md",
+   "frase": "(?i)una (sessione di )?regia"
+  },
+  {
+   "nome": "14 sessioni di lavoro",
+   "righe": [
+    111,
+    111
+   ],
+   "dove": "_docs/metodo/regia/SKILL.md",
+   "frase": "(?i)sessioni? di lavoro"
+  },
+  {
+   "nome": "14 stato solo nella lista (nucleo)",
+   "righe": [
+    112,
+    112
+   ],
+   "dove": "AGENTS.md",
+   "frase": "SOLO nella lista ACCETTAZIONE"
+  },
+  {
+   "nome": "14 corsia Urgenze",
+   "righe": [
+    113,
+    113
+   ],
+   "dove": "_docs/metodo/regia/SKILL.md",
+   "frase": "Urgenze"
+  },
+  {
+   "nome": "regole di sessione",
+   "righe": [
+    117,
+    117
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "## Apertura sessione"
+  },
+  {
+   "nome": "apertura sessione",
+   "righe": [
+    119,
+    123
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "altra AI ha lavorato sul progetto"
+  },
+  {
+   "nome": "riassunti durante la sessione",
+   "righe": [
+    125,
+    129
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "SESSIONE-<data>-<tema>\\.md"
+  },
+  {
+   "nome": "chiusura sessione",
+   "righe": [
+    131,
+    136
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "Commit e push del repository documentale"
+  },
+  {
+   "nome": "chiusura sessione (nucleo)",
+   "righe": [
+    131,
+    136
+   ],
+   "dove": "AGENTS.md",
+   "frase": "Chiusura sessione:"
+  },
+  {
+   "nome": "hook dei progetti",
+   "righe": [
+    138,
+    146
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "cp deploy/hooks/pre-commit app/\\.git/hooks/pre-commit"
+  },
+  {
+   "nome": "comportamento in sessione",
+   "righe": [
+    148,
+    153
+   ],
+   "dove": "_docs/metodo/sessione-memoria/SKILL.md",
+   "frase": "Se trovi codice non conforme"
+  },
+  {
+   "nome": "tabella file di riferimento",
+   "righe": [
+    157,
+    160
+   ],
+   "dove": "AGENTS.md",
+   "frase": "## 7\\. Dettagli"
+  },
+  {
+   "nome": "tabella: ALCOA",
+   "righe": [
+    161,
+    161
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/ALCOA\\.md`"
+  },
+  {
+   "nome": "tabella: FLA",
+   "righe": [
+    162,
+    162
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/FLA\\.md`"
+  },
+  {
+   "nome": "tabella: STANDARDS-CODICE",
+   "righe": [
+    163,
+    163
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/standard\\-codice/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: STRUTTURA-CARTELLE",
+   "righe": [
+    164,
+    164
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/struttura/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: STRUTTURA-DOCS",
+   "righe": [
+    165,
+    165
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/struttura/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: STRUTTURA-MEMORIA",
+   "righe": [
+    166,
+    166
+   ],
+   "dove": "AGENTS.md",
+   "frase": "Memoria: `_docs/metodo/sessione\\-memoria/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: PROGETTI",
+   "righe": [
+    167,
+    167
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/PROGETTI\\.md`"
+  },
+  {
+   "nome": "tabella: ACCETTAZIONE",
+   "righe": [
+    168,
+    168
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/lavoro/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: OPERAZIONI",
+   "righe": [
+    169,
+    169
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/operazioni/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: SICUREZZA",
+   "righe": [
+    170,
+    170
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/sicurezza/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: DOCUMENTAZIONE",
+   "righe": [
+    171,
+    171
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/documentazione/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: DECISIONI",
+   "righe": [
+    172,
+    172
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/documentazione/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: REGIA",
+   "righe": [
+    173,
+    173
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/regia/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: MANUTENZIONE-PERIODICA",
+   "righe": [
+    174,
+    174
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/MANUTENZIONE\\-PERIODICA\\.md`"
+  },
+  {
+   "nome": "tabella: PROMPT-OPENCODE (ritirato con IA.1 → collaborazione-ia)",
+   "righe": [
+    177,
+    177
+   ],
+   "dove": "AGENTS.md",
+   "frase": "`_docs/metodo/collaborazione\\-ia/SKILL\\.md`"
+  },
+  {
+   "nome": "tabella: memoria Claude (percorso corretto)",
+   "righe": [
+    175,
+    175
+   ],
+   "dove": "AGENTS.md",
+   "frase": "cartella memoria di Claude del pilota"
+  },
+  {
+   "nome": "tabella: backup memoria",
+   "righe": [
+    176,
+    176
+   ],
+   "dove": "AGENTS.md",
+   "frase": "_backup-claude-memory"
+  },
+  {
+   "nome": "tabella: riassunti sessioni",
+   "righe": [
+    178,
+    178
+   ],
+   "dove": "AGENTS.md",
+   "frase": "_backup-claude-memory/sessioni/"
+  }
+ ]
+}

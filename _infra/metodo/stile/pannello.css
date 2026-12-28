@@ -1,0 +1,41 @@
+/* Stile del solo pannello del Metodo (N.46, N.47, N.48), dopo yaoki.css: così il Piano non porta classi che non usa
+   (tetto di 60.000 byte di M.8). Solo variabili di yaoki.css, nessun colore fisso. */
+.y-btn--sm { padding: .3rem .65rem; font-size: .85rem; }
+.y-btn--secondary[aria-pressed="true"] { background: var(--y-btn); color: var(--y-btn-ink); border-color: var(--y-btn); }
+
+/* ---------- N.46: testata del pannello (marchio a sinistra, lingua a destra) e fisarmonica ---------- */
+.y-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.y-brand { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
+.y-lang { display: flex; gap: .25rem; margin: 0; }
+.y-details { margin: .75rem 0; }
+.y-details > summary { cursor: pointer; font-weight: 600; padding: .25rem 0; }
+.y-details > summary:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+
+/* ---------- N.47: la (i) accanto al nome di una voce; la spiegazione si apre sotto ---------- */
+.y-label-row { display: flex; align-items: center; gap: .5rem; position: relative; }
+.y-label-row > .y-label { margin-bottom: 0; }
+.y-info { flex: none; }
+.y-info > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1px solid var(--y-line-2); color: var(--y-ink-2);
+  font-size: .8rem; font-weight: 700; font-style: italic; line-height: 1; }
+.y-info > summary::-webkit-details-marker { display: none; }
+.y-info > summary:hover { background: var(--y-surface-2); }
+.y-info > summary:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+.y-info[open] > summary { background: var(--y-btn); color: var(--y-btn-ink); border-color: var(--y-btn); }
+.y-info__pop { position: absolute; left: 0; right: 0; top: calc(100% + .25rem); z-index: 5; padding: .5rem .75rem;
+  background: var(--y-surface); border: 1px solid var(--y-line-2); border-radius: var(--y-radius-s); box-shadow: var(--y-shadow); }
+.y-info__pop > p { margin: 0; }
+.y-info__pop > p + p { margin-top: .4rem; }
+
+/* ---------- N.48: le voci delle impostazioni in riquadri, 3 colonne da computer, 2 da tablet, 1 da telefono ---------- */
+.y-campi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: .75rem 0 1rem; }
+.y-campi > .y-field { border: 1px solid var(--y-line-2); padding: .75rem; border-radius: var(--y-radius-m); background: var(--y-surface); margin: 0; }
+.y-campi .y-input { width: 100%; box-sizing: border-box; }
+/* N.48: the two sections of the settings (first always open, second closed) and the tag of the critical entries:
+   told apart by words, with the colour of the text (never the colour alone) */
+.y-sezione { margin: 1rem 0 0; font-size: 1rem; }
+.y-avanzate > summary { font-size: 1rem; }
+.y-tag-critica { display: inline-block; padding: 0 .45rem; border: 1px solid currentColor; border-radius: var(--y-pill);
+  font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+@media (max-width: 1024px) { .y-campi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .y-campi { grid-template-columns: 1fr; } }

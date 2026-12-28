@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2228%2040%2064%2048%22%3E%3Cstyle%3E.y-char__f%7Bfill%3Anone%3Bstroke%3A%2322252A%3Bstroke-width%3A3%3Bstroke-linecap%3Around%3Bstroke-linejoin%3Around%7D%40media%20%28prefers-color-scheme%3A%20dark%29%7B.y-char__f%7Bstroke%3A%23F1ECE4%7D%7D%3C%2Fstyle%3E%3Cg%20class%3D%22y-char__f%22%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2258%22%20r%3D%2211%22%2F%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2258%22%20r%3D%2211%22%2F%3E%3Cpath%20d%3D%22M55%2058h10%22%2F%3E%3Cpath%20d%3D%22M38%2056q6-8%2012%200M70%2056q6-8%2012%200%22%2F%3E%3Cpath%20d%3D%22M50%2072q10%209%2020%200%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<title>__TITLE__</title>
+<style>
+/* N.26: lo stile del Metodo, letto da `_infra/metodo/stile/yaoki.css` e messo qui dal generatore. */
+__STILE__
+</style>
+<style>
+/* Piano dei Piani (N.8): albero progetto → gruppi → punti. Generato da _infra/piano/gen_piani.py: non modificare a mano.
+   Livelli: progetto = testata piena nel suo colore (testo bianco); gruppo = fondo --y-surface-2 + bordo nel colore + icona;
+   punto = fondo bianco, ID nel colore dei collegamenti. Ogni colore ha contrasto AA (≥ 4.5:1) sul fondo dove compare. */
+:root {
+  /* N.26: i nomi locali puntano alle variabili del Metodo; il tema scuro lo decide yaoki.css. */
+  --bg: var(--y-bg); --surface: var(--y-surface); --fg: var(--y-ink); --muted: var(--y-ink-2); --line: var(--y-line);
+  --warn: var(--y-warn);
+  --font-ui: var(--y-font);
+  --font-mono: var(--y-mono);
+}
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 var(--font-ui); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 64px; display: grid; gap: 28px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 1.9rem; }
+.lead { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
+.project { background: var(--surface); border: 2px solid var(--forte); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); overflow: hidden; }
+.project h2 { background: var(--forte); color: #fff; padding: 14px 20px; font-size: 1.45rem; }
+.project h2 a { color: inherit; text-decoration: none; }
+.project h2 a:hover, .project h2 a:focus-visible { text-decoration: underline; }
+.project h2 .sig { font-weight: 400; opacity: .95; }
+.project h2 .miss { font-size: .8rem; font-weight: 400; }
+.groups { padding: 16px 20px 4px; display: grid; gap: 14px; }
+.group { background: var(--y-surface-2); border-left: 6px solid var(--forte); border-radius: var(--y-radius-s); padding: 10px 14px 12px; }
+.group h3 { color: var(--fg); font-size: 1.15rem; }
+.group h3 .ic { display: inline-block; width: 1.4em; text-align: center; color: var(--forte); }
+.group h3 .n { font-weight: 400; }
+.group ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-s); padding: 8px 12px;
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; }
+.item a { color: var(--fg); text-decoration: none; flex: 1 1 28ch; }
+.item a:hover .cr, .item a:focus-visible .cr { text-decoration: underline; }
+.item .id { font-family: var(--font-mono); font-weight: 700; color: var(--y-link); }
+.item .st { color: var(--muted); }
+.item .dt { color: var(--muted); font-family: var(--font-mono); font-size: .9rem; white-space: nowrap; }
+.none { margin: 6px 0 0; color: var(--muted); }
+.none.warn { color: var(--warn); font-weight: 600; }
+.costs { margin: 12px 20px 0; color: var(--muted); }
+.costs.warn { color: var(--warn); font-weight: 600; }
+.src { margin: 6px 20px 14px; color: var(--muted); font-size: .85rem; font-family: var(--font-mono); overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: .85rem; }
+a:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>__TITLE__</h1>
+    <p class="lead">__LEAD__</p>
+  </header>
+<!--__CORPO__-->
+  <footer>__FOOTER__</footer>
+</main>
+</body>
+</html>

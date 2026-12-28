@@ -1,0 +1,76 @@
+#!/bin/bash
+# Repository documentale la radice del Metodo — blocca il commit se un file contiene qualcosa
+# che somiglia a un segreto (SCA R02, SICUREZZA Regola 2). Mai usare --no-verify.
+# Le regole di ricerca sono in .githooks/secret-patterns.txt (una per riga).
+RED='\033[0;31m'; GREEN='\033[0;32m'; NC='\033[0m'
+TOP="$(git rev-parse --show-toplevel)"
+# R.5: le frasi e gli avvisi di guasto, nella lingua della radice (senza Python); se il file manca si stampa la chiave.
+frase() { echo "script.hooks.$*"; }
+guasto() { echo "script.hooks.broken $*" >&2; }
+[ -f "$TOP/_infra/metodo/frasi.sh" ] && . "$TOP/_infra/metodo/frasi.sh"
+# Metodo Yaoki, A.14: un controllo cieco si ferma. Se git non legge ciò che entra nel commit nessun controllo qui sotto vede niente.
+if ! git diff --cached --name-only > /dev/null; then
+  echo "$(frase blind what="git diff --cached")" >&2
+  exit 1
+fi
+PATTERNS="$TOP/.githooks/secret-patterns.txt"
+found=0
+# R.1: prima tutti i file in una lettura sola: «pulito» vuol dire che si è letto tutto e niente somiglia a un segreto. In ogni
+# altro caso (un sospetto, un file che manca, un programma che fallisce) decide il controllo file per file, che dice il nome.
+pulito() {
+  git diff --cached --name-only -z --diff-filter=ACM --ignore-submodules=all | tr '\0' '\n' | sed 's/^/:/' | git cat-file --batch 2>/dev/null \
+    | grep -aEc -f "$PATTERNS" -e '^:.* missing$' >/dev/null
+  [ "${PIPESTATUS[*]}" = "0 0 0 0 1" ]
+}
+if ! pulito; then
+  while IFS= read -r -d '' f; do
+    if ! git cat-file -e ":$f" 2>/dev/null; then
+      echo "$(frase blind what="$f")" >&2
+      exit 1
+    fi
+    if git show ":$f" 2>/dev/null | grep -IEq -f "$PATTERNS"; then
+      printf '%b%s%b\n' "$RED" "$(frase secret_found file="$f")" "$NC"
+      found=1
+    fi
+  done < <(git diff --cached --name-only -z --diff-filter=ACM --ignore-submodules=all)
+fi
+if [ $found -ne 0 ]; then
+  printf '%b%s%b\n' "$RED" "$(frase secret_blocked)" "$NC"
+  exit 1
+fi
+printf '%b%s%b\n' "$GREEN" "$(frase no_secret)" "$NC"
+
+# Metodo Yaoki R04, P.10: nessuna PROVA FALSA nelle righe di lista cambiate da questo commit.
+# Codice 3 = blocco voluto. Ogni altro errore = guardia rotta: il commit passa con un avviso.
+# Python: l'interprete lo sceglie lancia.sh in un punto solo (N.17): «py» su Windows, «python3» o «python» su Linux e in CI (G.9).
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/guardia_prove.py"
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto P.10 guard_proofs "$code"
+
+# Metodo Yaoki R04, G.7: nessuno stato o numero che invecchia nelle righe aggiunte a CLAUDE.md, AGENTS.md,
+# PROGETTI.md e copie della memoria. Avviso fino a blocco_dal (_infra/metodo/guardia.json), poi blocco.
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/guardia_stati.py"
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto G.7 guard_states "$code"
+# Metodo Yaoki R04, G.25: una cartella per sessione. Nella cartella principale un commit su un ramo
+# diverso da main avvisa fino a cartella_blocco_dal (_infra/metodo/guardia.json), poi blocca; i commit
+# che mescolano aree diverse danno solo un avviso. In un worktree nessun limite.
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/guardia_cartella.py"
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto G.25 guard_folder "$code"
+# Metodo Yaoki R04, G.14: niente nomi riservati di Windows (CON, NUL, COM1…) nei percorsi tracciati
+# e nelle stringhe dei file .py: su Windows non si possono creare e fanno fallire test e CI.
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/controlla_nomi_windows.py" "$TOP"
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto G.14 check_names "$code"
+# Metodo Yaoki R04, G.6: il .tex del manuale che entra nel commit deve essere rigenerato dai file del commit
+# (blocco); AGENTS.md, skill e guardie vecchie nei progetti danno solo un avviso (si allineano con --allinea).
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/controlla_generati.py" --commit
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto G.6 check_generated "$code"
+exit 0

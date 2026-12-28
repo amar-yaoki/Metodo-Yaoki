@@ -1,0 +1,692 @@
+<html lang="__LANG__">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2228%2040%2064%2048%22%3E%3Cstyle%3E.y-char__f%7Bfill%3Anone%3Bstroke%3A%2322252A%3Bstroke-width%3A3%3Bstroke-linecap%3Around%3Bstroke-linejoin%3Around%7D%40media%20%28prefers-color-scheme%3A%20dark%29%7B.y-char__f%7Bstroke%3A%23F1ECE4%7D%7D%3C%2Fstyle%3E%3Cg%20class%3D%22y-char__f%22%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2258%22%20r%3D%2211%22%2F%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2258%22%20r%3D%2211%22%2F%3E%3Cpath%20d%3D%22M55%2058h10%22%2F%3E%3Cpath%20d%3D%22M38%2056q6-8%2012%200M70%2056q6-8%2012%200%22%2F%3E%3Cpath%20d%3D%22M50%2072q10%209%2020%200%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<title>__TITLE__</title>
+<style>
+/* N.26: lo stile del Metodo, letto da `_infra/metodo/stile/yaoki.css` e messo qui dal generatore. */
+__STILE__
+</style>
+<style>
+/* Layout: a ledger of work — summary band, then one block per phase, each item a row that opens on its evidence. */
+:root {
+  /* N.26: i nomi locali del Piano puntano alle variabili del Metodo; il tema scuro lo decide yaoki.css. */
+  --bg: var(--y-bg); --surface: var(--y-surface); --surface-2: var(--y-surface-2); --line: var(--y-line);
+  --fg: var(--y-ink); --muted: var(--y-ink-2); --accent: var(--y-link); --accent-soft: var(--y-surface-2);
+  --st-verificato: var(--y-ok); --st-provato: var(--y-warn); --st-rivendicato: var(--y-warn); --st-non: var(--y-danger);
+  --st-approvato: var(--y-ink-2); --st-lavoro: var(--y-link); --st-dafare: var(--y-ink-2); --st-daapprovare: var(--y-link);
+  --st-attesa: var(--y-ink-2);
+  --ok: var(--y-ok); --miss: var(--y-line-2);
+  --corso-bg: var(--y-btn); --corso-fg: var(--y-btn-ink); --chiusa-bg: var(--y-surface-2); --chiusa-fg: var(--y-ok);
+  --font-ui: var(--y-font);
+  --font-mono: var(--y-mono);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-ui); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; display: grid; gap: 28px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 19px; font-weight: 650; }
+.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.meta code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+.intro { color: var(--muted); font-size: 14px; max-width: 75ch; display: grid; gap: 4px; }
+
+/* Summary band */
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); padding: 18px; display: grid; gap: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi { display: grid; gap: 2px; }
+.kpi b { font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi span { color: var(--muted); font-size: 13px; }
+.kpi.attn b { color: var(--st-provato); }
+.kpi.bad b { color: var(--st-non); }
+.bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--surface-2); }
+.bar i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: var(--y-pill); padding: 4px 10px; font: 500 13px var(--font-ui); cursor: pointer; }
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip:focus-visible, .search:focus-visible, summary:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search { flex: 1 1 220px; min-width: 0; padding: 8px 12px; border-radius: var(--y-radius-s); border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 14px var(--font-ui); }
+
+/* Quality target */
+.score { overflow-x: auto; }
+.score table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.score th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.score td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.score tr:last-child td { border-bottom: none; }
+.score .num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.gauge { position: relative; width: 120px; height: 8px; border-radius: 5px; background: var(--surface-2); margin-top: 6px; }
+.gauge i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.gauge b { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--fg); }
+.score .ids { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+.score .how { color: var(--muted); font-size: 13px; }
+.warn { border-left: 3px solid var(--st-rivendicato); padding: 4px 0 4px 14px; font-size: 13.5px; color: var(--muted); display: grid; gap: 4px; }
+.tag { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border-radius: var(--y-radius-s); background: var(--surface-2); border: 1px solid var(--line); }
+.tag.bad { color: var(--st-non); border-color: var(--st-non); font-weight: 600; }
+.tag.unk { border-style: dashed; }
+
+/* Waiting for the pilot */
+.attention { border-left: 3px solid var(--st-provato); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+.attention h2 { font-size: 16px; }
+.attention ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.attention a { color: var(--fg); text-decoration: none; }
+.attention a:hover { text-decoration: underline; }
+
+/* Phases */
+.phase { display: grid; gap: 10px; }
+.phase-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
+.phase-head .count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.phase-note { color: var(--muted); font-size: 13.5px; max-width: 80ch; }
+.items { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); overflow: hidden; }
+.item { border-top: 1px solid var(--line); }
+.item:first-child { border-top: none; }
+.item.child summary { padding-left: 34px; }
+.item.child summary .id::before { content: "↳ "; color: var(--muted); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 11px 14px; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--surface-2); }
+.ttl { font-weight: 600; }  /* N.10: the short title, right next to the ID */
+.id { font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--accent); padding-top: 2px; }
+.crit { min-width: 0; }
+.crit small { display: block; color: var(--muted); font-size: 12.5px; }
+.right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .875rem; font-weight: 600; padding: 0 8px; border-radius: var(--y-pill);
+  border: 1px solid currentColor; background: var(--y-surface); }  /* N.26: la forma dei tag di yaoki */
+.pill.dashed { border-style: dashed; font-weight: 500; }
+.rel { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rel .track { width: 64px; height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.rel .track i { display: block; height: 100%; background: var(--accent); }
+.detail { padding: 2px 14px 16px 120px; display: grid; gap: 10px; font-size: 14px; }
+.detail .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.detail p { margin: 0; max-width: 80ch; overflow-wrap: anywhere; }
+.evidence { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev { font-size: 12.5px; padding: 2px 8px; border-radius: var(--y-radius-s); border: 1px solid var(--line); }
+.ev.ok { color: var(--ok); border-color: currentColor; }
+.ev.miss { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--miss); }
+.bullets { margin: 0; padding: 12px 14px 12px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); display: grid; gap: 8px; font-size: 14px; }
+.bullets li { overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-size: 14px; padding: 12px 14px; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-width: 85ch; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* P.12 dashboard: four quality areas, then who did the work */
+.cru { display: grid; gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); padding: 14px; display: grid; gap: 8px; align-content: start; }
+.tile h3 { font-size: 14px; font-weight: 650; }
+.tile .big { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.tile .big small { font-size: 14px; color: var(--muted); font-weight: 500; }
+.tile ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile ul b { color: var(--fg); }
+.tile .note { font-size: 12px; color: var(--muted); }
+.work { overflow-x: auto; }
+.work table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+.work th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.work td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+.work tr:last-child td { border-bottom: none; }
+.work a { color: var(--accent); font-family: var(--font-mono); text-decoration: none; }
+.ext { color: var(--st-rivendicato); font-weight: 600; }
+.select { padding: 4px 10px; border-radius: var(--y-pill); border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 500 13px var(--font-ui); }
+/* P.13: the pilot's actions first, details folded */
+.costs { border-left: 3px solid var(--st-rivendicato); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+.costs h2 { font-size: 16px; }
+.costs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.costs li { overflow-wrap: anywhere; }
+.costs .why { color: var(--muted); }
+.costs.calm { border-left-color: var(--st-verificato); }
+.costs.calm h2 { font-size: 14px; font-weight: 500; color: var(--muted); }
+.costs .src { color: var(--muted); font-size: 13px; }
+.decide { border-left: 3px solid var(--st-daapprovare); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+.decide h2 { font-size: 16px; }
+.decide ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.decide a { color: var(--fg); text-decoration: none; }
+.decide a:hover { text-decoration: underline; }
+.decide .more { color: var(--muted); font-size: 13.5px; }
+.linkbtn { background: none; border: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); overflow: hidden; }
+details.acc > summary { display: flex; grid-template-columns: none; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px; font-weight: 600; }
+details.acc > summary::before { content: "▸"; color: var(--muted); }
+details.acc[open] > summary::before { content: "▾"; }
+details.acc > summary small { color: var(--muted); font-weight: 400; font-size: 13px; }
+details.acc .inner { padding: 0 14px 14px; display: grid; gap: 10px; }
+.imp { margin: 0 0 18px; }
+.imp-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.imp-list dt { color: var(--muted); }
+.imp-list dd { margin: 0; }
+.warn details.acc { border-left: 3px solid var(--st-rivendicato); }
+
+/* P.15: prima schermata compatta, fasi come bottoni con popup */
+.top { display: grid; gap: 4px; }
+.top h1 { font-size: 24px; }
+.first { display: grid; gap: 14px; }
+.blocco { background: var(--surface); border: 1px solid var(--line); border-radius: var(--y-radius-m); box-shadow: var(--y-shadow); padding: 12px 14px; display: grid; gap: 8px; }
+.blocco h2 { font-size: 15px; }
+.blocco.costs, .blocco.pilota { border-left-width: 1px; }
+.blocco.pilota { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; }
+.blocco .decide, .blocco .attention, .blocco .costs { border-left: none; padding: 0; }
+.blocco.costs { border-left: 3px solid var(--st-rivendicato); }
+.blocco.costs.calm { border-left-color: var(--st-verificato); }
+.blocco .cru .tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.blocco .tile { padding: 10px; gap: 4px; }
+.blocco .tile .big { font-size: 22px; }
+.blocco details.acc { border: none; background: none; box-shadow: none; }
+.blocco details.acc > summary { padding: 4px 0; font-weight: 500; font-size: 13.5px; }
+.blocco details.acc .inner { padding: 0 0 4px; }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 10px; }
+.mini-t { display: flex; align-items: baseline; gap: 6px; font-size: 13px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
+.mini-t span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.mini-t b { font-variant-numeric: tabular-nums; }
+.mini-t small { color: var(--muted); }
+.spesa { font-size: 13.5px; color: var(--muted); }
+.fasi-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fase-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; border-radius: var(--y-radius-m); padding: 8px 12px; font: 600 13.5px var(--font-ui);
+  cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-align: left; }
+.fase-btn .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+.fase-btn .cnt { font-variant-numeric: tabular-nums; font-weight: 500; }
+.fase-btn .wd { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9; }
+.fase-btn:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+.fase-btn.corso { background: var(--corso-bg); color: var(--corso-fg); border-color: var(--corso-bg); }
+.fase-btn.chiusa { background: var(--chiusa-bg); color: var(--chiusa-fg); border-color: var(--chiusa-fg); }
+.fase-btn.futura { background: var(--surface-2); color: var(--muted); border-style: dashed; }
+.fase-btn.ferma { background: var(--surface); color: var(--muted); border-color: var(--muted); }
+.corso-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 20px; }
+.corso-row { display: grid; gap: 4px; align-content: start; justify-items: start; }
+.corso-row .pts { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+dialog { width: min(760px, calc(100vw - 24px)); max-height: 86vh; overflow: auto; background: var(--surface); color: var(--fg);
+  border: 1px solid var(--line); border-radius: var(--y-radius-l); padding: 16px; box-shadow: var(--y-shadow); }
+dialog::backdrop { background: rgba(10, 12, 20, 0.55); }
+.dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.dlg-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.pts-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.pts-list li { border-top: 1px solid var(--line); padding: 8px 0; display: grid; gap: 3px; }
+.pts-list li:first-child { border-top: none; }
+.pts-list .h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pts-list .h a { color: var(--fg); text-decoration: none; }
+.pts-list .h a:hover { text-decoration: underline; }
+.pts-list .m { color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.files { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.tutto { gap: 18px; }
+@media (max-width: 640px) {
+  .top h1 { font-size: 20px; }
+  .fase-btn .nm { max-width: 14ch; }
+  summary { grid-template-columns: 1fr; }
+  .right { flex-direction: row; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
+  .detail { padding-left: 14px; }
+  .item.child summary { padding-left: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <!-- N.14: impostazioni del Metodo (fuori dai 5 blocchi della prima schermata): chiuse, aperte se il file manca -->
+  <section class="imp" id="impostazioni" hidden></section>
+
+  <!-- P.15: prima schermata = al massimo 5 blocchi (data-blocco); tutto il resto sta dentro «Tutto il Piano», chiuso -->
+  <div class="first">
+    <section class="blocco" data-blocco="aree">
+      <div id="aree-mini"></div>
+      <section class="cru" id="cruscotto" hidden></section>
+    </section>
+
+    <div class="blocco pilota" data-blocco="pilota">
+      <section class="decide" id="decide" hidden></section>
+      <section class="attention" id="attention" hidden></section>
+    </div>
+
+    <section class="blocco costs" id="costi" data-blocco="costi" aria-label="Costi dei servizi" hidden></section>
+
+    <section class="blocco" id="corso" data-blocco="corso"></section>
+
+    <section class="blocco" id="fasi" data-blocco="fasi"></section>
+  </div>
+
+  <details class="acc" id="tutto">
+    <summary></summary>
+    <div class="inner tutto">
+      <div class="intro" id="intro"></div>
+
+      <section class="summary" aria-label="Riepilogo">
+        <div class="kpis" id="kpis"></div>
+        <div class="bar" id="bar" role="img"></div>
+        <div class="legend" id="legend"></div>
+        <div class="tools"><input id="q" class="search" type="search"></div>
+      </section>
+
+      <section class="phase" id="score" hidden></section>
+      <section class="warn" id="warn" hidden></section>
+      <main id="phases" style="display:grid;gap:30px"></main>
+    </div>
+  </details>
+
+  <footer>
+    <div id="footer-reliability"></div>
+    <div id="footer-note"></div>
+  </footer>
+</div>
+
+<!-- P.15: popup di una fase (Esc chiude; il focus torna al bottone) -->
+<dialog id="fase-dialog" aria-labelledby="fase-titolo">
+  <form method="dialog" class="dlg-head"><h2 id="fase-titolo"></h2><button class="chip" type="submit" id="fase-chiudi"></button></form>
+  <div id="fase-body"></div>
+</dialog>
+
+<!-- M.8: the data is not in the page: PIANO-<sigla>.data.js (window.DATA) sits next to it; a plain script, so it works with a double click (file://), from a server and as a published Artifact -->
+<script src="__DATAJS__"></script>
+<script>
+if (!window.DATA) {
+  document.body.insertAdjacentHTML("afterbegin", '<p style="margin:16px;font:16px system-ui">' + __DATAMISSING__ + '</p>');
+  throw new Error("__DATAJS__ missing");
+}
+const DATA = window.DATA;
+// N.32: le parole del Piano vengono dal dizionario unico del Metodo, nella lingua delle impostazioni.
+// Il modello non tiene più i testi italiani: quel che si vede arriva da `DATA.testi` (le eccezioni sono notate nella consegna).
+const T = DATA.testi || {};
+const tx = k => T[k] ?? "";
+const tf = (k, v) => { const t = T[k]; return t == null ? "" : t.replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m); };
+const STATE = {
+  verificato:     { label: T["plan.state_verificato"] || "", color: "var(--st-verificato)" },
+  provato:        { label: T["plan.state_provato"] || "", color: "var(--st-provato)" },
+  rivendicato:    { label: T["plan.state_rivendicato"] || "", color: "var(--st-rivendicato)" },
+  non_approvato:  { label: T["plan.state_non_approvato"] || "", color: "var(--st-non)" },
+  in_lavorazione: { label: T["plan.state_in_lavorazione"] || "", color: "var(--st-lavoro)" },
+  approvato:      { label: T["plan.state_approvato"] || "", color: "var(--st-approvato)" },
+  da_fare:        { label: T["plan.state_da_fare"] || "", color: "var(--st-dafare)" },
+  da_approvare:   { label: T["plan.state_da_approvare"] || "", color: "var(--st-daapprovare)", dashed: true },
+  da_dettagliare: { label: T["plan.state_da_dettagliare"] || "", color: "var(--st-attesa)", dashed: true },
+  dipende:        { label: T["plan.state_dipende"] || "", color: "var(--st-attesa)", dashed: true },
+  collegato:      { label: T["plan.state_collegato"] || "", color: "var(--st-attesa)", dashed: true },
+  altro:          { label: T["plan.state_altro"] || "", color: "var(--st-attesa)", dashed: true },
+};
+const ORDER = Object.keys(STATE);
+// P.13: the pilot sees 5 groups (+ NON approvato when present); the exact state stays in the item detail.
+const GROUPS = {
+  decidere:   { label: "Da decidere", color: "var(--st-daapprovare)", states: ["da_approvare", "da_dettagliare", "dipende", "collegato", "altro"] },
+  dafare:     { label: "Da fare", color: "var(--st-dafare)", states: ["approvato", "da_fare"] },
+  corso:      { label: "In corso", color: "var(--st-lavoro)", states: ["in_lavorazione", "rivendicato"] },
+  verificare: { label: "Da verificare", color: "var(--st-provato)", states: ["provato"] },
+  fatto:      { label: "Fatto", color: "var(--st-verificato)", states: ["verificato"] },
+  non:        { label: "NON approvato", color: "var(--st-non)", states: ["non_approvato"] },
+};
+const GORDER = Object.keys(GROUPS);
+// N.32: le etichette dei cinque gruppi restano scritte qui perché il test P.13 le cerca nel modello (`label: "Fatto"`);
+// le parole mostrate vengono comunque dal dizionario unico, che può cambiarle (inglese compreso).
+const GRUPPI_TESTI = {
+  decidere: T["plan.group_decidere"], dafare: T["plan.group_dafare"], corso: T["plan.group_corso"],
+  verificare: T["plan.group_verificare"], fatto: T["plan.group_fatto"], non: T["plan.group_non"],
+};
+Object.keys(GRUPPI_TESTI).forEach(k => { if (GRUPPI_TESTI[k]) GROUPS[k].label = GRUPPI_TESTI[k]; });
+const groupOf = s => GORDER.find(g => GROUPS[g].states.includes(s)) || "decidere";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lab = i => i.etichetta || i.id;  // N.10: «ID — Titolo», the bare ID only when the point has no title
+const slug = id => "p-" + id.replace(/\./g, "_").replace(/[^A-Za-z0-9_]+/g, "-");  // C.10 and C-10 are different items (P.12)
+const all = DATA.sections.flatMap(s => s.items);
+
+let active = new Set(GORDER);
+// Filters are remembered per page: every Piano opened from disk shares the same browser storage (P.11).
+const FILTER_KEY = "piano-filtri:" + (DATA.meta && DATA.meta.sigla || "");
+// Saved filters from before P.13 hold state names, not groups: keep only valid groups, else show everything.
+try { const saved = (JSON.parse(localStorage.getItem(FILTER_KEY) || "null") || []).filter(k => GORDER.includes(k)); if (saved.length) active = new Set(saved); } catch (e) {}
+let query = "";
+
+function counts(items) { const c = {}; items.forEach(i => { const g = groupOf(i.stato); c[g] = (c[g] || 0) + 1; }); return c; }
+function barHtml(items) {
+  const c = counts(items), n = items.length || 1;
+  return GORDER.filter(k => c[k]).map(k => `<i style="width:${(c[k] / n) * 100}%;background:${GROUPS[k].color}" title="${GROUPS[k].label}: ${c[k]}"></i>`).join("");
+}
+function pill(k) { const g = GROUPS[groupOf(k)], s = STATE[k] || STATE.altro;
+  return `<span class="pill${g === GROUPS.decidere ? " dashed" : ""}" style="color:${g.color}" title="${esc(s.label)}">${g.label}</span>`; }
+function relHtml(a) {
+  if (!a) return "";
+  return `<span class="rel" title="${tx("plan.reliability_title")}"><span class="track"><i style="width:${a.punteggio}%"></i></span>${a.punteggio}</span>`;
+}
+
+function renderHeader() {
+  const m = DATA.meta;
+  document.getElementById("meta").innerHTML =
+    `<span>${tx("common.source")}<code>${esc(m.fonte)}</code></span><span>${tx("plan.generated_on")}${esc(m.generato)}</span>` +
+    (m.commit_docs ? `<span>${tx("plan.docs_commit")}<code>${esc(m.commit_docs)}</code></span>` : "");
+  document.getElementById("intro").innerHTML = DATA.intro.filter(Boolean).slice(-1).map(t => `<div>${esc(t)}</div>`).join("");
+  const c = counts(all), started = all.filter(i => i.affidabilita);
+  const avg = started.length ? Math.round(started.reduce((s, i) => s + i.affidabilita.punteggio, 0) / started.length) : 0;
+  document.getElementById("kpis").innerHTML = [
+    [`${c.fatto || 0}<small style="font-size:15px;color:var(--muted)"> / ${all.length}</small>`, tx("plan.kpi_done"), ""],
+    [c.verificare || 0, tx("plan.kpi_to_verify"), "attn"],
+    [c.corso || 0, tx("plan.kpi_in_progress"), ""],
+    [c.dafare || 0, tx("plan.kpi_to_do"), ""],
+    [c.decidere || 0, tx("plan.kpi_to_decide"), ""],
+    ...(c.non ? [[c.non, tx("plan.kpi_not_approved"), "bad"]] : []),
+    ...((DATA.cestino || []).length ? [[DATA.cestino.length, tx("plan.kpi_basket"), ""]] : []),  // M.19
+    [avg, tx("plan.kpi_average"), ""],
+  ].map(([v, l, cls]) => `<div class="kpi ${cls}"><b>${v}</b><span>${l}</span></div>`).join("");
+  document.getElementById("bar").innerHTML = barHtml(all);
+  document.getElementById("legend").innerHTML = GORDER.filter(k => c[k]).map(k =>
+    `<button class="chip" type="button" data-k="${k}" aria-pressed="${active.has(k)}"><span class="dot" style="background:${GROUPS[k].color}"></span>${GROUPS[k].label} · ${c[k]}</button>`).join("");
+  const sc = DATA.sections.find(s => s.scorecard && s.scorecard.length);
+  const scoreBox = document.getElementById("score");
+  if (sc) {
+    scoreBox.hidden = false;
+    const col = v => { const n = parseFloat(String(v).replace(",", ".")); return n >= 8 ? "var(--st-verificato)" : n >= 6 ? "var(--st-rivendicato)" : "var(--st-non)"; };
+    scoreBox.innerHTML = `<details class="acc"><summary>${esc(sc.title)} <small>${tx("plan.score_note")}</small></summary>
+      <div class="score"><table><thead><tr><th>${tx("plan.score_area")}</th><th>${tx("plan.score_today")}</th><th>${tx("plan.score_points")}</th><th>${tx("plan.score_how")}</th></tr></thead><tbody>${
+      sc.scorecard.map(r => { const n = parseFloat(String(r.oggi).replace(",", ".")) || 0, t = parseFloat(String(r.obiettivo).replace(",", ".")) || 8;
+        const ids = String(r["punti che portano a 8"] || "").split(",").map(x => x.trim()).filter(Boolean)
+          .map(x => { const el = document.getElementById(slug(x)); const it = all.find(i => i.id === x); return `<a class="ids" href="#${slug(x)}">${esc(it ? lab(it) : x)}</a>`; }).join(", ");
+        return `<tr><td>${esc(r.area)}</td><td><span class="num" style="color:${col(r.oggi)}">${esc(r.oggi)}</span> <span style="color:var(--muted)">→ ${esc(r.obiettivo)}</span>
+          <div class="gauge" aria-hidden="true"><i style="width:${n * 10}%;background:${col(r.oggi)}"></i><b style="left:${t * 10}%"></b></div></td>
+          <td>${ids}</td><td class="how">${esc(r["come si misura"] || "")}</td></tr>`; }).join("")}</tbody></table></div></details>`;
+  }
+  const ib = document.getElementById("impostazioni"), im = DATA.impostazioni;
+  ib.hidden = !im;
+  if (im) ib.innerHTML = `<details class="acc"${im.aperto ? " open" : ""}><summary>${tx("plan.settings_label")} <small>${esc(im.errore || im.nota || tx("plan.settings_note"))}</small></summary>
+    <div class="inner">${im.errore ? `<div class="why">${esc(im.errore)}</div>` : ""}<dl class="imp-list">${im.righe.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    <div class="why">${esc(im.confini)}</div></div></details>`;
+  const wb = document.getElementById("warn");
+  wb.hidden = !(DATA.avvisi && DATA.avvisi.length);
+  if (!wb.hidden) wb.innerHTML = `<details class="acc"><summary>${tf("plan.warn_title", { n: DATA.avvisi.length })} <small>${tx("plan.warn_note")}</small></summary>
+    <div class="inner">${DATA.avvisi.map(w => `<div>${esc(w)}</div>`).join("")}</div></details>`;
+  const dec = (DATA.decidere || []).map(id => all.find(i => i.id === id)).filter(Boolean);
+  const toDecide = all.filter(i => groupOf(i.stato) === "decidere").length;
+  const db = document.getElementById("decide");
+  db.hidden = !dec.length && !toDecide;
+  db.innerHTML = `<h2>${tx("plan.decide_title")}${dec.length ? ` (${dec.length})` : ""}</h2>` +
+    (dec.length ? `<details class="acc"><summary>${tf("plan.decide_see", { n: dec.length })}</summary><div class="inner"><ul>${dec.map(i => `<li><a href="#${slug(i.id)}"><span class="mono" style="color:var(--accent)">${esc(lab(i))}</span> — ${esc(i.criterio)}</a></li>`).join("")}</ul></div></details>` : "") +
+    (toDecide ? `<div class="more">${tf("plan.decide_more", { n: toDecide })} <button class="linkbtn" type="button" id="only-decide">${tx("plan.decide_only")}</button></div>` : "");
+  // A.7: services of the cost registry that need attention (only the Metodo Piano has DATA.costi)
+  const cb = document.getElementById("costi");
+  const spesa = speseTot(all);
+  cb.hidden = !Array.isArray(DATA.costi) && !spesa;
+  if (!cb.hidden) {
+    const sv = Array.isArray(DATA.costi) ? DATA.costi : [];
+    cb.classList.toggle("calm", !sv.length);
+    cb.innerHTML = (sv.length
+      ? `<h2>${tf("plan.costs_title", { n: sv.length })}</h2>`
+      : `<h2>${tx("plan.costs_none") || "Nessun avviso sui costi"}</h2>`) +
+      (spesa ? `<div class="spesa">${tx("plan.costs_spent")}<b>${esc(spesa)}</b> <span class="mono">${tx("plan.costs_currency")}</span></div>` : "") +
+      (sv.length ? `<details class="acc"><summary>${tx("plan.costs_see")}</summary><div class="inner"><ul>` + sv.map(c =>
+          `<li><strong>${esc(c.servizio)}</strong>${c.progetto ? ` <span class="mono" style="color:var(--accent)">${esc(c.progetto)}</span>` : ""} — <span class="why">${esc(c.motivi.join("; "))}</span></li>`).join("") +
+        `</ul><div class="src">${tx("plan.costs_registry")}<span class="mono">_docs/SERVIZI.md</span></div></div></details>` : "");
+  }
+  const waiting = all.filter(i => i.stato === "provato");
+  const box = document.getElementById("attention");
+  box.hidden = !waiting.length;
+  box.innerHTML = `<h2>${tf("plan.attention_title", { n: waiting.length })}</h2>` + (waiting.length ?
+    `<details class="acc"><summary>${tf("plan.decide_see", { n: waiting.length })}</summary><div class="inner"><ul>` +
+    waiting.map(i => `<li><a href="#${slug(i.id)}"><span class="mono" style="color:var(--accent)">${esc(lab(i))}</span> — ${esc(i.criterio)}</a></li>`).join("") + "</ul></div></details>" : "");
+}
+
+function matches(i) {
+  if (!active.has(groupOf(i.stato))) return false;
+  if (!query) return true;
+  return [i.id, i.titolo, i.alias, i.criterio, i.tipo, i.stato_testo, i.note].join(" ").toLowerCase().includes(query);
+}
+
+// M.5: cost from the session summaries, USD and EUR kept apart
+function costTxt(c) { return c ? Object.entries(c).map(([k, v]) => v.toLocaleString(document.documentElement.lang || "it", { maximumFractionDigits: 2 }) + " " + k).join(" + ") : ""; }
+function speseTot(items) { const t = {}; items.forEach(i => Object.entries(i.costo || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + v; }));
+  return Object.keys(t).length ? costTxt(t) : ""; }
+
+// P.15: pure helpers (no page access; the test runs this block with node)
+/*P15-PURE*/
+const TP = (DATA && DATA.testi) || {};
+const tpx = (k, d) => TP[k] || d;
+const FASE_STATI = {
+  corso:  { parola: "in corso", icona: "▶" },
+  chiusa: { parola: "chiusa",   icona: "✓" },
+  futura: { parola: "futura",   icona: "○" },
+  ferma:  { parola: "ferma",    icona: "❚❚" },
+};
+const FASE_TESTI = { corso: TP["plan.phase_corso"], chiusa: TP["plan.phase_chiusa"],
+                     futura: TP["plan.phase_futura"], ferma: TP["plan.phase_ferma"] };
+Object.keys(FASE_TESTI).forEach(k => { if (FASE_TESTI[k]) FASE_STATI[k].parola = FASE_TESTI[k]; });
+// in corso = some point started (in lavorazione, rivendicato, provato); chiusa = all verified; ferma = partly verified, nothing started; futura = nothing done
+function faseStato(s) {
+  const it = s.items, ver = it.filter(i => i.stato === "verificato").length;
+  if (it.length && ver === it.length) return "chiusa";
+  if (it.some(i => ["in_lavorazione", "rivendicato", "provato"].includes(i.stato))) return "corso";
+  return ver ? "ferma" : "futura";
+}
+const tagVal = (i, k) => ((i.prove || []).find(t => t.toLowerCase().startsWith(k + ":")) || "").slice(k.length + 1).trim();
+// IA and power: from «chi ha lavorato» (commits) or the ia: proof; never invented
+function iaTxt(i) {
+  const w = i.lavoro, ext = tagVal(i, "ia");
+  const names = w && w.modelli && w.modelli.length ? w.modelli.join(", ") : ext;
+  if (!names) return tpx("plan.not_registered", "non registrata");
+  return names + " · " + ((w && w.potenza) || tpx("plan.power_not_registered", "potenza non registrata"));
+}
+function firmaPilota() { return (DATA.meta && DATA.meta.firma) || "pilota"; }  // N.35
+function verTxt(i) {
+  const v = (i.lavoro && i.lavoro.verificato) || (tagVal(i, firmaPilota()) ? tpx("plan.pilot", "Pilota ") + tagVal(i, firmaPilota()) : "");
+  return v || (i.stato === "provato" ? tpx("plan.waiting_pilot", "attende il pilota") : "—");
+}
+function faseDate(s) {
+  const key = d => { const m = /^(\d{1,2})\/(\d{1,2})/.exec(d || ""); return m ? (+m[2]) * 100 + (+m[1]) : 0; };
+  const ds = s.items.map(i => i.data).filter(d => key(d)).sort((a, b) => key(a) - key(b));
+  return !ds.length ? "—" : ds[0] === ds[ds.length - 1] ? ds[0] : ds[0] + " – " + ds[ds.length - 1];
+}
+function faseFiles(s) {
+  const out = [];
+  s.items.forEach(i => (i.prove || []).forEach(t => { const m = /^(?:test|controllo):(.+)$/i.exec(t.trim()); if (m && !out.includes(m[1].trim())) out.push(m[1].trim()); }));
+  return out;
+}
+/*P15-END*/
+
+function itemHtml(i) {
+  const a = i.affidabilita;
+  const ev = a ? `<div><div class="label">${tf("plan.evidence", { n: a.punteggio })}</div><div class="evidence">${a.prove.map(e =>
+      `<span class="ev ${e.ok ? "ok" : "miss"}" title="${esc(e.dettaglio || "")}">${e.ok ? "✓" : "–"} ${esc(e.label)} <span class="mono">${e.peso}</span></span>`).join("")}</div></div>` : "";
+  // P.1: tags checked by the generator (commit exists?) are marked; a false proof is red.
+  const ver = t => (i.verifiche || []).find(v => v.tag === t);
+  const tagHtml = t => { const v = ver(t); const cls = v ? (v.ok === false ? " bad" : v.ok === null ? " unk" : "") : "";
+    return `<span class="tag${cls}"${v ? ` title="${esc(v.msg)}"` : ""}>${v && v.ok === false ? "✗ " : ""}${esc(t)}</span>`; };
+  const tags = i.prove && i.prove.length ? `<div><div class="label">${tx("plan.evidence_written")}</div><div class="evidence">${i.prove.map(tagHtml).join("")}</div></div>` : "";
+  return `<details class="item${i.parent ? " child" : ""}" id="${slug(i.id)}">
+    <summary>
+      <span class="id">${esc(i.id)}</span>
+      <span class="crit">${i.titolo ? `<b class="ttl">— ${esc(i.titolo)}</b> ` : ""}${esc(i.criterio)}${i.alias ? `<small>${tx("plan.also")}${esc(i.alias)}</small>` : ""}${i.tipo ? `<small>${esc(i.tipo)}</small>` : ""}</span>
+      <span class="right">${pill(i.stato)}${relHtml(a)}</span>
+    </summary>
+    <div class="detail">
+      ${i.stato_testo ? `<div><div class="label">${tx("plan.state")}</div><p>${esc(i.stato_testo)}${i.data ? " · " + esc(i.data) : ""}</p></div>` : ""}
+      ${ev}
+      ${tags}
+      ${i.costo ? `<div><div class="label">${tx("common.cost")}</div><p>${esc(costTxt(i.costo))}</p></div>` : ""}
+      ${i.note ? `<div><div class="label">${tx("plan.notes")}</div><p>${esc(i.note)}</p></div>` : ""}
+    </div>
+  </details>`;
+}
+
+function renderPhases() {
+  const html = DATA.sections.map(s => {
+    const shown = s.items.filter(matches);
+    const hasItems = s.items.length > 0;
+    if (!hasItems && !s.bullets.length && s.scorecard && s.scorecard.length) return "";
+    if (hasItems && !shown.length && (query || active.size < GORDER.length)) return "";
+    if (!hasItems && query && !s.bullets.join(" ").toLowerCase().includes(query)) return "";
+    const ver = s.items.filter(i => i.stato === "verificato").length;
+    return `<section class="phase">
+      <div class="phase-head"><h2>${esc(s.title)}</h2>${hasItems ? `<span class="count">${tf("plan.verified_count", { n: ver, m: s.items.length })}${s.costo ? tx("plan.cost_suffix") + esc(costTxt(s.costo)) : ""}</span>` : ""}</div>
+      ${hasItems ? `<div class="bar" role="img" aria-label="${tx("plan.section_states")}">${barHtml(s.items)}</div>` : ""}
+      ${s.notes.map(n => `<div class="phase-note">${esc(n)}</div>`).join("")}
+      ${hasItems ? `<div class="items">${shown.map(itemHtml).join("") || `<div class="empty">${tx("plan.no_items_filter")}</div>`}</div>` : ""}
+      ${s.bullets.length ? `<ul class="bullets">${s.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+    </section>`;
+  }).join("");
+  document.getElementById("phases").innerHTML = html || `<div class="empty">${tx("plan.no_items_search")}</div>`;
+}
+
+document.getElementById("legend").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const k = b.dataset.k;
+  if (active.has(k)) active.delete(k); else active.add(k);
+  b.setAttribute("aria-pressed", active.has(k));
+  try { localStorage.setItem(FILTER_KEY, JSON.stringify([...active])); } catch (e2) {}
+  renderPhases();
+});
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderPhases(); });
+// A link to an item hidden by the filters or the search shows it anyway (P.11: the click did nothing).
+function reveal(e) {
+  const a = e.target.closest("a"); if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const item = all.find(i => slug(i.id) === id); if (!item) return;
+  e.preventDefault();
+  if (!document.getElementById(id)) {
+    active.add(groupOf(item.stato));
+    query = ""; document.getElementById("q").value = "";
+    const chip = document.querySelector(`#legend .chip[data-k="${groupOf(item.stato)}"]`); if (chip) chip.setAttribute("aria-pressed", "true");
+    try { localStorage.setItem(FILTER_KEY, JSON.stringify([...active])); } catch (e2) {}
+    renderPhases();
+  }
+  const d = document.getElementById(id);
+  if (d) { document.getElementById("tutto").open = true; d.open = true; d.scrollIntoView({ block: "start" }); history.replaceState(null, "", "#" + id); }
+}
+document.getElementById("score").addEventListener("click", reveal);
+document.getElementById("attention").addEventListener("click", reveal);
+document.getElementById("decide").addEventListener("click", e => {
+  if (e.target.id === "only-decide") {
+    active = new Set(["decidere"]);
+    document.querySelectorAll("#legend .chip").forEach(b => b.setAttribute("aria-pressed", active.has(b.dataset.k)));
+    try { localStorage.setItem(FILTER_KEY, JSON.stringify([...active])); } catch (e2) {}
+    renderPhases(); document.getElementById("phases").scrollIntoView({ block: "start" }); return;
+  }
+  reveal(e);
+});
+
+// P.12: dashboard of the project Piani (four areas + who did the work). Absent in the Metodo Piano.
+let workFilter = "tutti";
+function fmtMin(w) { if (!w.durata_min) return w.commit ? tf("plan.commits", { n: w.commit }) : "—";  // not estimable: one commit, or only long pauses
+  const h = Math.floor(w.durata_min / 60), m = w.durata_min % 60; return (h ? h + " h " : "") + m + " m"; }
+function renderWork() {
+  const rows = all.filter(i => i.lavoro).filter(i => workFilter === "tutti" ? true : workFilter === "esterne" ? i.lavoro.esterna : i.lavoro.modelli.includes(workFilter));
+  const key = d => { const m = /^(\d{1,2})\/(\d{1,2})/.exec(d || ""); return m ? (+m[2]) * 100 + (+m[1]) : 0; };
+  rows.sort((a, b) => key(b.lavoro.data) - key(a.lavoro.data));
+  const AREA = { codice: tx("plan.area_codice"), ux: tx("plan.area_ux"), sicurezza: tx("plan.area_sicurezza"), seo: tx("plan.area_seo") };
+  document.getElementById("work-body").innerHTML = rows.map(i => { const w = i.lavoro;
+    return `<tr><td><a href="#${slug(i.id)}">${esc(lab(i))}</a></td><td>${esc(AREA[i.area] || "—")}${i.area && i.area_dedotta ? ` <span class="note" title="${tx("plan.deduced_area")}">*</span>` : ""}</td>
+      <td>${w.esterna ? `<span class="ext">${tx("plan.external")}</span> ` : ""}${esc(w.modelli.join(", ") || "—")}</td><td>${esc(w.potenza || "—")}</td>
+      <td>${esc(w.data || "—")}</td><td>${fmtMin(w)}</td>
+      <td>${esc(w.verificato || (i.stato === "provato" ? tx("plan.waiting_pilot") : "—"))}${w.review.length ? `<div class="note">${tx("plan.review")}${esc(w.review.join(", "))}</div>` : ""}</td></tr>`; }).join("")
+    || `<tr><td colspan="7" class="empty">${tx("plan.no_work_filter")}</td></tr>`;
+}
+function renderCruscotto() {
+  const box = document.getElementById("cruscotto");
+  if (!DATA.cruscotto) return;
+  box.hidden = false;
+  const col = v => { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? "var(--muted)" : n >= 8 ? "var(--st-verificato)" : n >= 6 ? "var(--st-rivendicato)" : "var(--st-non)"; };
+  const tiles = DATA.cruscotto.aree.map(a => { const s = a.stati, n = Object.values(s).reduce((x, y) => x + y, 0);
+    const line = (k, l) => s[k] ? `<li><b>${s[k]}</b> ${l}</li>` : "";
+    return `<div class="tile"><h3>${esc(a.label)}</h3>
+      <div class="big" style="color:${col(a.voto)}">${esc(a.voto || "—")}<small> → ${esc(a.obiettivo || "8")}</small></div>
+      <ul>${line("verificato", tx("plan.tile_verified"))}${line("provato", tx("plan.tile_waiting"))}${line("in_lavorazione", tx("plan.tile_in_progress"))}${
+        (s.da_fare || 0) + (s.approvato || 0) ? `<li><b>${(s.da_fare || 0) + (s.approvato || 0)}</b> ${tx("plan.tile_to_do")}</li>` : ""}${line("da_approvare", tx("plan.tile_to_approve"))}${
+        line("non_approvato", tx("plan.tile_not_approved"))}${n ? "" : `<li>${tx("plan.tile_none")}</li>`}</ul>
+      ${a.dedotte ? `<div class="note">${tf("plan.tile_deduced", { n: a.dedotte, m: n })}</div>` : ""}</div>`; }).join("");
+  const models = [...new Set(all.filter(i => i.lavoro).flatMap(i => i.lavoro.modelli))];
+  box.innerHTML = `<div class="phase-head"><h2>${tx("plan.dashboard_title")}</h2><span class="count">${tx("plan.dashboard_note")}</span></div>
+    <div class="tiles">${tiles}</div>
+    <details class="acc"><summary>${tx("plan.work_title")} <small>${tf("plan.work_note", { n: all.filter(i => i.lavoro).length, m: all.filter(i => i.lavoro && i.lavoro.esterna).length })}</small></summary><div class="inner">
+    <div class="phase-head"><span class="tools">
+      <button class="chip" type="button" data-w="tutti">${tx("plan.work_all")}</button><button class="chip" type="button" data-w="esterne">${tx("plan.work_external")}</button>
+      <select class="select" id="work-model" aria-label="${tx("plan.work_by_model")}"><option value="">${tx("plan.work_model_any")}</option>${models.map(m => `<option>${esc(m)}</option>`).join("")}</select></span></div>
+    <div class="items work"><table><thead><tr><th>${tx("plan.work_point")}</th><th>${tx("plan.work_area")}</th><th>${tx("plan.work_model")}</th><th>${tx("plan.work_power")}</th><th>${tx("plan.work_date")}</th><th>${tx("plan.work_duration")}</th><th>${tx("plan.work_verified_by")}</th></tr></thead>
+      <tbody id="work-body"></tbody></table></div>
+    <div class="note" style="font-size:12.5px;color:var(--muted)">${tx("plan.work_source")}</div></div></details>`;
+  const sync = () => box.querySelectorAll(".chip[data-w]").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === workFilter));
+  box.addEventListener("click", e => { const b = e.target.closest(".chip[data-w]"); if (b) { workFilter = b.dataset.w; box.querySelector("#work-model").value = ""; sync(); renderWork(); } });
+  box.querySelector("#work-model").addEventListener("change", e => { workFilter = e.target.value || "tutti"; sync(); renderWork(); });
+  box.addEventListener("click", reveal);
+  sync(); renderWork();
+}
+
+// P.15: first screen. Colour is never the only signal: every phase state has a word and an icon.
+function renderAree() {
+  const box = document.getElementById("aree-mini");
+  const sc = DATA.sections.find(x => x.scorecard && x.scorecard.length);
+  if (DATA.cruscotto || !sc) { box.hidden = true; return; }
+  const col = v => { const n = parseFloat(String(v).replace(",", ".")); return n >= 8 ? "var(--st-verificato)" : n >= 6 ? "var(--st-rivendicato)" : "var(--st-non)"; };
+  box.innerHTML = `<div class="phase-head"><h2>${tx("plan.areas_title")}</h2><span class="count">${tx("plan.areas_note")}</span></div>
+    <div class="mini">${sc.scorecard.map(r => `<div class="mini-t" title="${esc(r.area)}"><span>${esc(r.area)}</span><b style="color:${col(r.oggi)}">${esc(r.oggi)}</b><small>→ ${esc(r.obiettivo)}</small></div>`).join("")}</div>`;
+}
+const fasiConPunti = () => DATA.sections.map((s, n) => ({ s, n })).filter(x => x.s.items.length);
+function faseShort(t) { const m = /^Fase\s+(.+?)\s+[—–-]\s+(.*)$/.exec(t); return m ? { sigla: m[1], nome: m[2] } : { sigla: "", nome: t }; }
+function faseBtn(s, n) {
+  const st = faseStato(s), F = FASE_STATI[st], ver = s.items.filter(i => i.stato === "verificato").length, sh = faseShort(s.title);
+  return `<button class="fase-btn ${st}" type="button" data-fase="${n}" aria-haspopup="dialog" title="${esc(s.title)}">
+    <span aria-hidden="true">${F.icona}</span><span class="nm">${esc(sh.sigla ? sh.sigla + " · " + sh.nome : sh.nome)}</span>
+    <span class="cnt">${ver}/${s.items.length}</span><span class="wd">${F.parola}</span></button>`;
+}
+function renderFasi() {
+  const list = fasiConPunti();
+  document.getElementById("fasi").innerHTML = `<div class="phase-head"><h2>${tx("plan.phases_title")}</h2><span class="count">${tx("plan.phases_note")}</span></div>
+    <div class="fasi-row">${list.map(x => faseBtn(x.s, x.n)).join("")}</div>`;
+  const cur = list.filter(x => faseStato(x.s) === "corso");
+  document.getElementById("corso").innerHTML = `<div class="phase-head"><h2>${tx("plan.current_phase")}${cur.length > 1 ? ` (${cur.length})` : ""}</h2><span class="count">${tx("plan.current_phase_note")}</span></div>` +
+    (cur.length ? `<div class="corso-rows">` + cur.map(x => { const act = x.s.items.filter(i => ["in_lavorazione", "rivendicato", "provato"].includes(i.stato));
+      return `<div class="corso-row">${faseBtn(x.s, x.n)}<div class="pts">${act.slice(0, 4).map(i => esc(lab(i))).join(" · ")}${act.length > 4 ? ` · +${act.length - 4}` : ""}</div></div>`; }).join("") + `</div>`
+      : `<div class="empty">${tx("plan.no_current_phase")}</div>`);
+}
+function faseHtml(s) {
+  const st = faseStato(s), F = FASE_STATI[st], ver = s.items.filter(i => i.stato === "verificato").length, files = faseFiles(s);
+  return `<div class="dlg-meta"><span>${F.icona} ${F.parola}</span><span>${tf("plan.verified_count", { n: ver, m: s.items.length })}</span><span>${tx("plan.dialog_dates")}${esc(faseDate(s))}</span>${s.costo ? `<span>${tx("plan.dialog_cost")}${esc(costTxt(s.costo))}</span>` : ""}</div>` +
+    s.notes.map(n => `<div class="phase-note">${esc(n)}</div>`).join("") +
+    `<ul class="pts-list">${s.items.map(i => `<li><div class="h"><a href="#${slug(i.id)}"><span class="mono" style="color:var(--accent)">${esc(lab(i))}</span></a>${pill(i.stato)}</div>
+      <div class="m"><span>${tx("plan.dialog_ai")}${esc(iaTxt(i))}</span><span>${tx("plan.dialog_cost")}${i.costo ? esc(costTxt(i.costo)) : tx("plan.dialog_not_recorded")}</span><span>${tx("plan.dialog_verified_by")}${esc(verTxt(i))}</span><span>${esc(i.data || "")}</span></div></li>`).join("")}</ul>` +
+    `<div class="files"><b>${tx("plan.dialog_files")}</b> ${files.length ? files.map(f => `<span class="mono">${esc(f)}</span>`).join(" · ") : tx("plan.dialog_no_files")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fase-btn"); if (b) {
+    const s = DATA.sections[+b.dataset.fase], dlg = document.getElementById("fase-dialog");
+    document.getElementById("fase-titolo").textContent = s.title;
+    document.getElementById("fase-body").innerHTML = faseHtml(s);
+    dlg.showModal(); document.getElementById("fase-chiudi").focus(); return;
+  }
+  const dlg = document.getElementById("fase-dialog");
+  if (e.target === dlg) { dlg.close(); return; }  // click on the backdrop
+  const a = e.target.closest("#fase-body a");
+  if (a) { dlg.close(); reveal(e); }
+});
+
+// N.32: i testi fissi della pagina (titolo, etichette per i lettori di schermo, piè di pagina) nella lingua delle impostazioni.
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function renderTesti() {
+  const m = DATA.meta || {};
+  const aria = (sel, chiave, attr) => { const el = document.querySelector(sel); if (el && T[chiave]) el.setAttribute(attr, T[chiave]); };
+  if (T["plan.title"]) {
+    const titolo = tf("plan.title", { sigla: cap(m.sigla || "") });
+    document.title = titolo;
+    document.getElementById("title").textContent = titolo;
+  }
+  const tblocchi = { aree: "plan.block_areas", costi: "plan.block_costs", corso: "plan.block_current", fasi: "plan.block_phases" };
+  Object.keys(tblocchi).forEach(k => {
+    const b = document.querySelector(`.blocco[data-blocco="${k}"]`);
+    if (b && T[tblocchi[k]]) b.setAttribute("aria-label", T[tblocchi[k]]);
+  });
+  const imp = document.getElementById("impostazioni"); if (imp && T["plan.settings_label"]) imp.setAttribute("aria-label", T["plan.settings_label"]);
+  aria("#cruscotto", "plan.dashboard_label", "aria-label");
+  aria(".summary", "plan.summary_label", "aria-label");
+  aria("#bar", "plan.distribution_label", "aria-label");
+  aria("#legend", "plan.filter_label", "aria-label");
+  const q = document.getElementById("q");
+  if (q && T["plan.search_placeholder"]) { q.setAttribute("placeholder", T["plan.search_placeholder"]); q.setAttribute("aria-label", T["plan.search_label"] || q.getAttribute("aria-label") || ""); }
+  const tut = document.querySelector("#tutto > summary");
+  if (tut && T["plan.all_plan"]) tut.innerHTML = `${T["plan.all_plan"]} <small>${T["plan.all_plan_note"] || ""}</small>`;
+  const chiudi = document.getElementById("fase-chiudi"); if (chiudi && T["plan.close"]) chiudi.textContent = T["plan.close"];
+  if (T["plan.reliability"]) document.getElementById("footer-reliability").innerHTML = T["plan.reliability"];
+  if (T["plan.page_note"]) document.getElementById("footer-note").innerHTML = T["plan.page_note"];
+}
+
+renderTesti();
+renderHeader();
+renderPhases();
+renderCruscotto();
+renderAree();
+renderFasi();
+if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") { document.getElementById("tutto").open = true; d.open = true; } }
+</script>
+</html>

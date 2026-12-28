@@ -1,0 +1,15 @@
+#!/bin/bash
+# Repository documentale la radice del Metodo — guardia del push (Metodo Yaoki R04, G.54).
+# Un push su main che porta _infra o .githooks vuole la suite completa verde su quei commit e l'ok del pilota.
+# Mai usare --no-verify. Regole: _infra/metodo/guardia_push.py
+# Codice 3 = blocco voluto. Ogni altro errore = guardia rotta: il push passa con un avviso.
+TOP="$(git rev-parse --show-toplevel)"
+# R.5: le frasi e gli avvisi di guasto, nella lingua della radice (senza Python); se il file manca si stampa la chiave.
+frase() { echo "script.hooks.$*"; }
+guasto() { echo "script.hooks.broken $*" >&2; }
+[ -f "$TOP/_infra/metodo/frasi.sh" ] && . "$TOP/_infra/metodo/frasi.sh"
+sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/guardia_push.py" "$1"
+code=$?
+[ $code -eq 3 ] && exit 1
+[ $code -ne 0 ] && guasto G.54 guard_push "$code" push
+exit 0

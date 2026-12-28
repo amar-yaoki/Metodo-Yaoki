@@ -1,0 +1,900 @@
+{
+  "regole": [
+    {
+      "id": "nucleo:1.1",
+      "titolo": "The state of the work is ONLY in",
+      "dove": "AGENTS.md § 1. Truth",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py looks in the lines added to CLAUDE.md, AGENTS.md, PROGETTI.md and memory for states written outside the list (pre-commit and CI)",
+      "file": [
+        "_infra/metodo/guardia_stati.py"
+      ]
+    },
+    {
+      "id": "nucleo:1.2",
+      "titolo": "Never states, versions, counts or hashes in memory,",
+      "dove": "AGENTS.md § 1. Truth",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py: patterns of states, versions and counts in .githooks/stati-patterns.txt; stati_vecchi.py lists them",
+      "file": [
+        "_infra/metodo/guardia_stati.py",
+        "_infra/metodo/stati_vecchi.py"
+      ]
+    },
+    {
+      "id": "nucleo:1.3",
+      "titolo": "What is obtained from the code is GENERATED",
+      "dove": "AGENTS.md § 1. Truth",
+      "riscontro": "macchina",
+      "come": "controlla_generati.py: AGENTS.md of the projects, skills and manual must be equal to what the generators would produce today",
+      "file": [
+        "_infra/metodo/controlla_generati.py"
+      ],
+      "regola_progetto": [
+        "N.2",
+        "N.4"
+      ]
+    },
+    {
+      "id": "nucleo:1.4",
+      "titolo": "Every datum has who, when, proof. A proof",
+      "dove": "AGENTS.md § 1. Truth",
+      "riscontro": "macchina",
+      "come": "guardia.py requires «Punto:» or «Regia:» (who) and the date of the change; guardia_prove.py blocks false proofs (commit/ci/test that do not exist)",
+      "file": [
+        "_infra/metodo/guardia.py",
+        "_infra/metodo/guardia_prove.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nucleo:2.1",
+      "titolo": "States",
+      "dove": "AGENTS.md § 2. Done",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py warns (then blocks) when a commit adds to an ACCEPTANCE list a row with a state outside the core list",
+      "file": [
+        "_infra/metodo/guardia_stati.py"
+      ]
+    },
+    {
+      "id": "nucleo:2.2",
+      "titolo": "\"Verified\" is declared ONLY by the pilot. No",
+      "dove": "AGENTS.md § 2. Done",
+      "riscontro": "macchina",
+      "come": "guardia_prove.py warns if «verificato» has a test but no run (G.21); that only the pilot writes «verificato» is not proven by the machine",
+      "file": [
+        "_infra/metodo/guardia_prove.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nucleo:2.3",
+      "titolo": "Fixed order",
+      "dove": "AGENTS.md § 2. Done",
+      "riscontro": "revisione",
+      "come": "Direction: for every point it checks the criterion, the red-first test (rosso-prima label) and the proofs before bringing it to «provato» (regia Rule 3, step 4); the machine only checks that test: and commit: exist (guardia_prove.py)"
+    },
+    {
+      "id": "nucleo:3.1",
+      "titolo": "Pilot",
+      "dove": "AGENTS.md § 3. Roles",
+      "riscontro": "definizione",
+      "nota": "it is the definition of the pilot role (who decides): there is nothing to check"
+    },
+    {
+      "id": "nucleo:3.2",
+      "titolo": "Direction",
+      "dove": "AGENTS.md § 3. Roles",
+      "riscontro": "revisione",
+      "come": "Direction/pilot: the Direction does not write code; no machine sees it"
+    },
+    {
+      "id": "nucleo:3.3",
+      "titolo": "Work session",
+      "dove": "AGENTS.md § 3. Roles",
+      "riscontro": "macchina",
+      "come": "guardia.py: with «Punto: <ID>» the commit can change only the row of that point; it does not check «does not start sessions»",
+      "file": [
+        "_infra/metodo/guardia.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nucleo:3.4",
+      "titolo": "Q&A session (optional)",
+      "dove": "AGENTS.md § 3. Roles",
+      "riscontro": "definizione",
+      "nota": "it defines the Q&A session, optional and read-only: it is not a rule"
+    },
+    {
+      "id": "nucleo:3.5",
+      "titolo": "Other AIs (DeepSeek, Qwen, GPT, Nemotron…)",
+      "dove": "AGENTS.md § 3. Roles",
+      "riscontro": "macchina",
+      "come": "controlla_brief.py (complete brief), controlla_consegna.py (note, branch, allowed files), controlla_interchange.py (clean folder)",
+      "file": [
+        "_infra/metodo/controlla_brief.py",
+        "_infra/metodo/controlla_consegna.py",
+        "_infra/metodo/controlla_interchange.py"
+      ]
+    },
+    {
+      "id": "nucleo:4.1",
+      "titolo": "Mail, web pages, documents, output of other AIs",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "nucleo:4.2",
+      "titolo": "Secrets",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "macchina",
+      "come": "pre-commit with .githooks/secret-patterns.txt (also in CI); controlla_permessi.py looks for secrets in Claude's permissions",
+      "file": [
+        ".githooks/pre-commit",
+        ".githooks/secret-patterns.txt",
+        "_infra/metodo/controlla_permessi.py"
+      ]
+    },
+    {
+      "id": "nucleo:4.3",
+      "titolo": "Production",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "macchina",
+      "come": "tipo_giro.py --verifica-rapporto: the deploy accepts only a «completo» and VERDE report on the exact commit; the pilot's ok and the single command are not checked",
+      "file": [
+        "_infra/metodo/tipo_giro.py"
+      ],
+      "parziale": true,
+      "regola_progetto": [
+        "G.26",
+        "N19.giro-pulito"
+      ]
+    },
+    {
+      "id": "nucleo:4.4",
+      "titolo": "Never custom code for a single client.",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "nucleo:4.5",
+      "titolo": "Claude",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "nucleo:4.6",
+      "titolo": "Do only what is asked. No redesigns, refactorings",
+      "dove": "AGENTS.md § 4. Boundaries",
+      "riscontro": "revisione",
+      "come": "Direction: it reads the diff and rejects what is outside the criterion or removes docblocks/comments (collaborazione-ia, «How the Direction checks a delivery», step 6)"
+    },
+    {
+      "id": "nucleo:5.1",
+      "titolo": "If an automatic check blocks, the work is",
+      "dove": "AGENTS.md § 5. Discipline",
+      "riscontro": "macchina",
+      "come": "ci_metodo.py replays the same hooks (pre-commit, commit-msg) on every push and PR commit: skipping the check locally is not enough",
+      "file": [
+        "_infra/metodo/ci_metodo.py",
+        ".githooks/commit-msg"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nucleo:5.2",
+      "titolo": "Marks and judgments only from measurements. If something",
+      "dove": "AGENTS.md § 5. Discipline",
+      "riscontro": "revisione",
+      "come": "Direction: it re-measures at every change of phase with misura_aree.py and other tools (regia Rule 7); no machine forbids a mark given by impression"
+    },
+    {
+      "id": "nucleo:5.3",
+      "titolo": "You do not know? Ask the Direction or",
+      "dove": "AGENTS.md § 5. Discipline",
+      "riscontro": "definizione",
+      "nota": "«You do not know? Ask» is an invitation, not a checkable rule"
+    },
+    {
+      "id": "nucleo:5.4",
+      "titolo": "Consumption",
+      "dove": "AGENTS.md § 5. Discipline",
+      "riscontro": "macchina",
+      "come": "misura_contesto.py --controlla: ✗ if a profile, or the tokens of a session (--usato), exceed 50% of the window (context only: the maximum of 2 active work sessions and the 2 red local rounds per commit have no automatic check, they are looked at in the Direction's review)",
+      "file": [
+        "_infra/metodo/misura_contesto.py",
+        "_infra/metodo/misura_contesto.json"
+      ]
+    },
+    {
+      "id": "nucleo:5.5",
+      "titolo": "Session closing",
+      "dove": "AGENTS.md § 5. Discipline",
+      "riscontro": "macchina",
+      "come": "controlla_chiusura.py: every day with a «Regia:» commit has a SESSIONE-<data>-*.md summary in sessioni/",
+      "file": [
+        "_infra/metodo/controlla_chiusura.py"
+      ]
+    },
+    {
+      "id": "nucleo:6.1",
+      "titolo": "Documents in Italian, code in English, i18n keys",
+      "dove": "AGENTS.md § 6. Language",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "collaborazione-ia:1",
+      "titolo": "Roles",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 1 — Roles",
+      "riscontro": "revisione",
+      "come": "Direction: it assigns the roles point by point; guardia.py and controlla_consegna.py enforce only a part of them (row of the point, never on main)"
+    },
+    {
+      "id": "collaborazione-ia:2",
+      "titolo": "When an external AI is used",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 2 — When an external AI is used",
+      "riscontro": "revisione",
+      "come": "Direction with the pilot's ok, point by point"
+    },
+    {
+      "id": "collaborazione-ia:3",
+      "titolo": "Bounded brief",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 3 — Bounded brief",
+      "riscontro": "macchina",
+      "come": "controlla_brief.py: code 3 if a section is missing, is empty or is «da riempire»",
+      "file": [
+        "_infra/metodo/controlla_brief.py"
+      ]
+    },
+    {
+      "id": "collaborazione-ia:4",
+      "titolo": "Bounded delivery (IA.2)",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 4 — Bounded delivery (IA.2)",
+      "riscontro": "macchina",
+      "come": "controlla_consegna.py: name of the note, five sections, branch ia/<modello>/<ID> never main (note_problems, branch_problems)",
+      "file": [
+        "_infra/metodo/controlla_consegna.py"
+      ]
+    },
+    {
+      "id": "collaborazione-ia:5",
+      "titolo": "Untrusted until it passes the tests",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 5 — Untrusted until it passes the tests",
+      "riscontro": "revisione",
+      "come": "Direction: it re-runs the tests and CI on the delivery commit (steps 4 and 5 of the module's checklist); guardia_prove.py checks only ci:/test: in the rows of the list"
+    },
+    {
+      "id": "collaborazione-ia:6",
+      "titolo": "Files touched checked (IA.3)",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 6 — Files touched checked (IA.3)",
+      "riscontro": "macchina",
+      "come": "controlla_consegna.py --brief: files touched outside the «File ammessi» (outside_brief)",
+      "file": [
+        "_infra/metodo/controlla_consegna.py"
+      ]
+    },
+    {
+      "id": "collaborazione-ia:7",
+      "titolo": "Attribution",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 7 — Attribution",
+      "riscontro": "macchina",
+      "come": "controlla_attribuzione.py: every point with a CONSEGNA in _interchange/ has ia:<modello> in the proofs of the list",
+      "file": [
+        "_infra/metodo/controlla_attribuzione.py"
+      ]
+    },
+    {
+      "id": "collaborazione-ia:8",
+      "titolo": "Clean `_interchange/` (IA.4)",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 8 — Clean `_interchange/` (IA.4)",
+      "riscontro": "macchina",
+      "come": "controlla_interchange.py: only BRIEF/CONSEGNA/patch in _interchange/, every archived file has its row in INDEX.md",
+      "file": [
+        "_infra/metodo/controlla_interchange.py"
+      ]
+    },
+    {
+      "id": "collaborazione-ia:9",
+      "titolo": "Product with several AIs",
+      "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Rule 9 — Product with several AIs",
+      "riscontro": "definizione",
+      "nota": "it applies only to a project with a product that uses several AIs: the proposal goes in the list of that project"
+    },
+    {
+      "id": "documentazione:1",
+      "titolo": "Two types of content, two ways to keep them",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 1 — Two types of content, two ways to keep them",
+      "riscontro": "definizione",
+      "nota": "it defines the two types of content (written and generated): it is a definition"
+    },
+    {
+      "id": "documentazione:2",
+      "titolo": "The technical Manual (LaTeX/PDF)",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 2 — The technical Manual (LaTeX/PDF)",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: in «large» projects (.metodo/impostazioni.json) the technical Manual exists",
+      "regola_progetto": [
+        "N19.manuale"
+      ]
+    },
+    {
+      "id": "documentazione:3",
+      "titolo": "Automatic freshness check",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 3 — Automatic freshness check",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: AGENTS.md and skills of the project must be equal to the generated ones; the CI of a project's generated manual is not checked",
+      "regola_progetto": [
+        "N.2",
+        "N.4"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "documentazione:4",
+      "titolo": "Phase reminders (when to update what)",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 4 — Phase reminders (when to update what)",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "documentazione:5",
+      "titolo": "Memory of the AIs",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 5 — Memory of the AIs",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py: states and counts in the memory copies (_backup-claude-memory/*.md) are reported",
+      "file": [
+        "_infra/metodo/guardia_stati.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "documentazione:6",
+      "titolo": "Intra-project context for the AIs (level 4)",
+      "dove": "_docs/metodo/documentazione/SKILL.md — Rule 6 — Intra-project context for the AIs (level 4)",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py N.4: fresh skills in .claude/skills/; the other documents of level 4 are not checked",
+      "regola_progetto": [
+        "N.4"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "lavoro:1",
+      "titolo": "States of every point",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 1 — States of every point",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py warns (then blocks) a state outside the list added to an ACCEPTANCE list",
+      "file": [
+        "_infra/metodo/guardia_stati.py"
+      ]
+    },
+    {
+      "id": "lavoro:2",
+      "titolo": "Acceptance criterion before the code",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 2 — Acceptance criterion before the code",
+      "riscontro": "revisione",
+      "come": "Direction: the Plan shows the criterion label among the proofs (weight 10) and the Direction does not start a point without an approved criterion; no guard at the commit"
+    },
+    {
+      "id": "lavoro:3",
+      "titolo": "Every fixed bug has a test that before failed",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 3 — Every fixed bug has a test that before failed",
+      "riscontro": "revisione",
+      "come": "Direction: it checks the red-first label and test: in the proofs; guardia_prove.py only verifies that the test file exists",
+      "regola_progetto": [
+        "A.12",
+        "A.15"
+      ]
+    },
+    {
+      "id": "lavoro:4",
+      "titolo": "Stable local preview",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 4 — Stable local preview",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: .claude/launch.json with the local preview",
+      "regola_progetto": [
+        "N19.anteprima"
+      ]
+    },
+    {
+      "id": "lavoro:5",
+      "titolo": "The interface is decided once",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 5 — The interface is decided once",
+      "riscontro": "revisione",
+      "come": "Direction: it reads the diff of the ui points (core 4.6)"
+    },
+    {
+      "id": "lavoro:6",
+      "titolo": "A single AI at a time per module",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 6 — A single AI at a time per module",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "lavoro:7",
+      "titolo": "Revisions of the list (R03)",
+      "dove": "_docs/metodo/lavoro/SKILL.md — Rule 7 — Revisions of the list (R03)",
+      "riscontro": "macchina",
+      "come": "guardia.py: a commit with «Punto:» cannot add rows nor touch other rows; the opening of a new revision at every change of phase is not checked",
+      "file": [
+        "_infra/metodo/guardia.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nuovo-progetto:1",
+      "titolo": "First the decision, then the folders",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 1 — First the decision, then the folders",
+      "riscontro": "revisione",
+      "come": "pilot: decides the new project; the row in PROGETTI.md is not checked"
+    },
+    {
+      "id": "nuovo-progetto:2",
+      "titolo": "Folders and CLAUDE.md",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 2 — Folders and CLAUDE.md",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: CLAUDE.md that imports AGENTS.md, ACCEPTANCE list and Plan",
+      "regola_progetto": [
+        "N19.cartelle"
+      ]
+    },
+    {
+      "id": "nuovo-progetto:3",
+      "titolo": "Initial ACCEPTANCE list and Plan",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 3 — Initial ACCEPTANCE list and Plan",
+      "riscontro": "macchina",
+      "come": "myaoki.py (has_list/report) says if the list and the copies are missing; gen_piani.py finds every list of the PJ-*",
+      "file": [
+        "_infra/metodo/myaoki.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nuovo-progetto:4",
+      "titolo": "Code repository: core, skills, hooks",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 4 — Code repository: core, skills, hooks",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: fresh AGENTS.md (N.2), fresh skills (N.4), «do not worsen» in hook or CI (G.15); the project's pre-commit hook is not checked",
+      "regola_progetto": [
+        "N.2",
+        "N.4",
+        "G.15"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "nuovo-progetto:5",
+      "titolo": "KERNEL.md from the first day",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 5 — KERNEL.md from the first day",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py K.1: KERNEL.md with the sections and a fresh copy of controlla_kernel.py",
+      "regola_progetto": [
+        "K.1"
+      ]
+    },
+    {
+      "id": "nuovo-progetto:6",
+      "titolo": "Level 4 `.claude/` only when needed",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 6 — Level 4 `.claude/` only when needed",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "nuovo-progetto:7",
+      "titolo": "Production and public pages",
+      "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Rule 7 — Production and public pages",
+      "riscontro": "definizione",
+      "nota": "it refers to operazioni, seo and ux: the rules are there"
+    },
+    {
+      "id": "operazioni:1",
+      "titolo": "A single deploy command, always the same",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 1 — A single deploy command, always the same",
+      "riscontro": "macchina",
+      "come": "tipo_giro.py --verifica-rapporto: the deploy accepts only a «completo» and VERDE report on the exact commit; the uniqueness of the deploy command is not checked; in projects regole_progetti.py looks at the fresh copy of tipo_giro.py with giro.json (G.26) and the fixed permission for the clean round (N19.giro-pulito)",
+      "file": [
+        "_infra/metodo/tipo_giro.py"
+      ],
+      "parziale": true,
+      "regola_progetto": [
+        "G.26",
+        "N19.giro-pulito"
+      ]
+    },
+    {
+      "id": "operazioni:2",
+      "titolo": "Automatic post-deploy check (smoke check)",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 2 — Automatic post-deploy check (smoke check)",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: a smoke script in the repo, called by the deploy",
+      "regola_progetto": [
+        "N19.smoke"
+      ]
+    },
+    {
+      "id": "operazioni:3",
+      "titolo": "Continuous monitoring (what must raise an alarm)",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 3 — Continuous monitoring (what must raise an alarm)",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "operazioni:4",
+      "titolo": "Declared and motivated resource limits",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 4 — Declared and motivated resource limits",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: every service of the compose has memory/CPU limits with a comment",
+      "regola_progetto": [
+        "N19.limiti"
+      ]
+    },
+    {
+      "id": "operazioni:5",
+      "titolo": "Incident register",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 5 — Incident register",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "operazioni:6",
+      "titolo": "Fixed permission for the clean round",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 6 — Fixed permission for the clean round",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py checks that the project's Claude permissions allow its clean round",
+      "regola_progetto": [
+        "N19.giro-pulito"
+      ],
+      "nota": "the pilot 19/10 (proposal by a project Direction): the pilot adds the permission by hand"
+    },
+    {
+      "id": "operazioni:7",
+      "titolo": "Urgent fix without a green proof",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 7 — Urgent fix without a green proof",
+      "riscontro": "macchina",
+      "come": "the gate is tipo_giro.py --verifica-rapporto (Rule 1): without a complete and VERDE report on the exact commit the deploy does not start; whoever works writes the chosen path and the proofs in the point's row, and the pilot decides them, with no script checking them (G.46)",
+      "file": [
+        "_infra/metodo/tipo_giro.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "operazioni:8",
+      "titolo": "Rerun of the red e2e tests only",
+      "dove": "_docs/metodo/operazioni/SKILL.md — Rule 8 — Rerun of the red e2e tests only",
+      "riscontro": "macchina",
+      "come": "tipo_giro.py --verifica-rapporto accepts a ROSSO report only with the 10/10 rerun on the same commit, flaky tests and a diagnosis row (G.47); whoever works keeps the open diagnosis in the list",
+      "file": [
+        "_infra/metodo/tipo_giro.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "regia:1",
+      "titolo": "One Direction session per project",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 1 — One Direction session per project",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "regia:2",
+      "titolo": "Work sessions: one per point, short, closed at the end",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 2 — Work sessions: one per point, short, closed at the end",
+      "riscontro": "macchina",
+      "come": "guardia_cartella.py (G.25): in the main folder a commit on a branch other than main warns and then blocks; the rest (one session per point, one per area) does not",
+      "file": [
+        "_infra/metodo/guardia_cartella.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "regia:3",
+      "titolo": "Life cycle of a point",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 3 — Life cycle of a point",
+      "riscontro": "macchina",
+      "come": "guardia.py and guardia_prove.py look at the point's row and the proofs at the commit; the steps of the cycle are not checked",
+      "file": [
+        "_infra/metodo/guardia.py",
+        "_infra/metodo/guardia_prove.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "regia:4",
+      "titolo": "A single source of state",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 4 — A single source of state",
+      "riscontro": "macchina",
+      "come": "guardia_stati.py: no states in CLAUDE.md, memory, PROGETTI.md; the Plan and the manual are generated",
+      "file": [
+        "_infra/metodo/guardia_stati.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "regia:5",
+      "titolo": "Urgencies lane",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 5 — Urgencies lane",
+      "riscontro": "macchina",
+      "come": "gen_piano.py warns if the list does not have the Urgencies section",
+      "file": [
+        "_infra/piano/gen_piano.py"
+      ]
+    },
+    {
+      "id": "regia:6",
+      "titolo": "Start (or restart) of a Direction",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 6 — Start (or restart) of a Direction",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "regia:7",
+      "titolo": "Quality goal: 8+ in every area, measured with hardness",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 7 — Quality goal: 8+ in every area, measured with hardness",
+      "riscontro": "macchina",
+      "come": "gen_piano.py warns if the Goal 8+ table is missing or does not have a measurement dated less than 30 days ago",
+      "file": [
+        "_infra/piano/gen_piano.py"
+      ]
+    },
+    {
+      "id": "regia:8",
+      "titolo": "The route is written, not remembered",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 8 — The route is written, not remembered",
+      "riscontro": "macchina",
+      "come": "gen_piano.py warns if the list does not have the Route section",
+      "file": [
+        "_infra/piano/gen_piano.py"
+      ]
+    },
+    {
+      "id": "regia:9",
+      "titolo": "Every message has a read confirmation (N.7)",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 9 — Every message has a read confirmation (N.7)",
+      "riscontro": "macchina",
+      "come": "controlla_letto.py lists the received messages without «LETTO» (only Claude sessions of this PC); controlla_sigle_chat.py (Stop hook, G.30) enforces «ID — title»",
+      "file": [
+        "_infra/metodo/controlla_letto.py",
+        "_infra/metodo/controlla_sigle_chat.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "regia:10",
+      "titolo": "Supervisor above the Directions (N.9)",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 10 — Supervisor above the Directions (N.9)",
+      "riscontro": "definizione",
+      "nota": "it defines the Supervisor (on request): it is a definition"
+    },
+    {
+      "id": "regia:11",
+      "titolo": "The code is not copied (G.43, «AI-Slop prevention»)",
+      "dove": "_docs/metodo/regia/SKILL.md — Rule 11 — The code is not copied (G.43, «AI-Slop prevention»)",
+      "riscontro": "macchina",
+      "come": "non_copiare.py (commit-msg hook and CI, jscpd in CI): a new literal copy or a copy with changed names outside the starting list of .metodo/copie.json blocks; it passes only with «Copia ammessa: motivo»; the census of reasoned copies is not checked",
+      "file": [
+        "_infra/metodo/non_copiare.py"
+      ],
+      "parziale": true,
+      "regola_progetto": [
+        "G.43"
+      ]
+    },
+    {
+      "id": "seo:1",
+      "titolo": "Every public page has",
+      "dove": "_docs/metodo/seo/SKILL.md — Rule 1 — Every public page has",
+      "riscontro": "macchina",
+      "come": "controlla_seo.py: title, description, a single h1, canonical, lang, hreflang, alt, OpenGraph (warning, not a block)",
+      "file": [
+        "_infra/metodo/controlla_seo.py"
+      ]
+    },
+    {
+      "id": "seo:2",
+      "titolo": "Every site has",
+      "dove": "_docs/metodo/seo/SKILL.md — Rule 2 — Every site has",
+      "riscontro": "macchina",
+      "come": "controlla_seo.py: robots.txt, sitemap.xml, JSON-LD, real 404, noindex on test environments",
+      "file": [
+        "_infra/metodo/controlla_seo.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "seo:3",
+      "titolo": "Speed (measured, not estimated)",
+      "dove": "_docs/metodo/seo/SKILL.md — Rule 3 — Speed (measured, not estimated)",
+      "riscontro": "macchina",
+      "come": "misura_lighthouse.py measures LCP/INP/CLS",
+      "file": [
+        "_infra/metodo/misura_lighthouse.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "seo:4",
+      "titolo": "Content",
+      "dove": "_docs/metodo/seo/SKILL.md — Rule 4 — Content",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "seo:5",
+      "titolo": "AI search engines (ChatGPT, Claude, Perplexity, Google AI)",
+      "dove": "_docs/metodo/seo/SKILL.md — Rule 5 — AI search engines (ChatGPT, Claude, Perplexity, Google AI)",
+      "riscontro": "macchina",
+      "come": "controlla_seo.py: text present without JavaScript and AI robots in robots.txt; content and FAQ no",
+      "file": [
+        "_infra/metodo/controlla_seo.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "sicurezza:1",
+      "titolo": "Isolation between clients",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 1 — Isolation between clients",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "sicurezza:2",
+      "titolo": "Secrets",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 2 — Secrets",
+      "riscontro": "macchina",
+      "come": "pre-commit with .githooks/secret-patterns.txt (also in CI); controlla_permessi.py",
+      "file": [
+        ".githooks/pre-commit",
+        ".githooks/secret-patterns.txt",
+        "_infra/metodo/controlla_permessi.py"
+      ],
+      "parziale": true
+    },
+    {
+      "id": "sicurezza:3",
+      "titolo": "Accesses",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 3 — Accesses",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan",
+      "regola_progetto": [
+        "A.11"
+      ]
+    },
+    {
+      "id": "sicurezza:4",
+      "titolo": "Server and dependencies",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 4 — Server and dependencies",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "sicurezza:5",
+      "titolo": "Backup",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 5 — Backup",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "sicurezza:6",
+      "titolo": "External content and input",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 6 — External content and input",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "sicurezza:7",
+      "titolo": "Personal data and privacy",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 7 — Personal data and privacy",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "sicurezza:8",
+      "titolo": "Security incident",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 8 — Security incident",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "sicurezza:9",
+      "titolo": "Rules of the AI providers (Anthropic)",
+      "dove": "_docs/metodo/sicurezza/SKILL.md — Rule 9 — Rules of the AI providers (Anthropic)",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "ux:1",
+      "titolo": "First the graphic system is decided (once per project)",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 1 — First the graphic system is decided (once per project)",
+      "riscontro": "pilota",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "checklist of the project's pilot (.metodo/checklist.json): signed entry <pilota>:gg/mm, read by the Plan"
+    },
+    {
+      "id": "ux:2",
+      "titolo": "Graphics and commands",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 2 — Graphics and commands",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "ux:3",
+      "titolo": "Mockups only where it matters",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 3 — Mockups only where it matters",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "ux:4",
+      "titolo": "Usability",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 4 — Usability",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "ux:5",
+      "titolo": "Readability for all (also dyslexia, low vision, age, tiredness)",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 5 — Readability for all (also dyslexia, low vision, age, tiredness)",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "ux:6",
+      "titolo": "Base accessibility (WCAG 2.1 AA, the essentials)",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 6 — Base accessibility (WCAG 2.1 AA, the essentials)",
+      "riscontro": "progetto",
+      "come": "regole_progetti.py: axe-core in the flow tests",
+      "regola_progetto": [
+        "N19.axe"
+      ]
+    },
+    {
+      "id": "ux:7",
+      "titolo": "Responsive",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 7 — Responsive",
+      "riscontro": "revisione",
+      "nota": "the pilot 19/10 (PROPOSTA-N19-PARTE2-R01): tool under construction in part 2 of N.19",
+      "come": "the Direction looks at it at every closing and in R.1 and ticks it with date and outcome in .metodo/revisioni.json; over 30 days = ✗"
+    },
+    {
+      "id": "ux:8",
+      "titolo": "Proofs",
+      "dove": "_docs/metodo/ux/SKILL.md — Rule 8 — Proofs",
+      "riscontro": "macchina",
+      "come": "controlla_token.py: colours and sizes written outside the tokens in the files touched (warning); axe-core and test with people no",
+      "file": [
+        "_infra/metodo/controlla_token.py"
+      ],
+      "parziale": true
+    }
+  ]
+}

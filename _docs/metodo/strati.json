@@ -1,0 +1,56 @@
+{
+  "strati": [
+    {
+      "id": "inizio",
+      "titolo": {
+        "it": "Inizio",
+        "en": "Start"
+      },
+      "per_chi": {
+        "it": "Per chi lavora da solo con un'IA: in un'ora hai il nucleo, la lista ACCETTAZIONE e le guardie.",
+        "en": "For one person working with one AI: in an hour you have the core, the ACCEPTANCE list and the guards."
+      },
+      "skill": [
+        "lavoro",
+        "sessione-memoria",
+        "nuovo-progetto",
+        "struttura"
+      ]
+    },
+    {
+      "id": "squadra",
+      "titolo": {
+        "it": "Squadra",
+        "en": "Team"
+      },
+      "per_chi": {
+        "it": "Per chi fa lavorare più sessioni o più IA sullo stesso progetto.",
+        "en": "For running several sessions or several AIs on the same project."
+      },
+      "skill": [
+        "regia",
+        "collaborazione-ia",
+        "documentazione"
+      ]
+    },
+    {
+      "id": "avanzato",
+      "titolo": {
+        "it": "Avanzato",
+        "en": "Advanced"
+      },
+      "per_chi": {
+        "it": "Per la produzione e il codice: deploy, sicurezza, pagine pubbliche, interfacce, architettura.",
+        "en": "For production and code: deploy, security, public pages, interfaces, architecture."
+      },
+      "skill": [
+        "operazioni",
+        "sicurezza",
+        "seo",
+        "ux",
+        "kernel-fla",
+        "standard-codice"
+      ]
+    }
+  ]
+}

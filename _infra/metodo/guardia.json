@@ -1,0 +1,10 @@
+{
+  "nota": "G.1 (Metodo Yaoki R04): prima di blocco_dal la guardia al commit (G.1, piano B) avvisa soltanto (log in _infra/metodo/log/guardia.log), da quel giorno blocca. Decisione del pilota 11/10: 7 giorni di solo avviso.",
+  "blocco_dal": "2026-10-19",
+  "cartella_blocco_dal": "2026-10-26",
+  "dal_commit": "0b81e38",
+  "nota_dal_commit": "G.3: il Piano segnala i commit delle liste senza 'Punto:'/'Regia:' fatti dopo questo commit (arrivo della guardia).",
+  "suite_blocco_dal": "2026-10-28",
+  "suite_blocco_dal_progetti": "2027-01-11",
+  "nota_suite": "G.34 (il pilota 21/10): prima di suite_blocco_dal un «provato» con test: senza ci:/giro:/suite: dà solo un avviso, da quel giorno blocca."
+}

@@ -1,0 +1,900 @@
+{
+ "regole": [
+  {
+   "id": "nucleo:1.1",
+   "titolo": "Lo stato dei lavori sta SOLO nella lista",
+   "dove": "AGENTS.md § 1. Verità",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py cerca nelle righe aggiunte a CLAUDE.md, AGENTS.md, PROGETTI.md e memoria stati scritti fuori dalla lista (pre-commit e CI)",
+   "file": [
+    "_infra/metodo/guardia_stati.py"
+   ]
+  },
+  {
+   "id": "nucleo:1.2",
+   "titolo": "Mai stati, versioni, conteggi o hash in memoria,",
+   "dove": "AGENTS.md § 1. Verità",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py: pattern di stati, versioni e conteggi in .githooks/stati-patterns.txt; stati_vecchi.py ne fa l'elenco",
+   "file": [
+    "_infra/metodo/guardia_stati.py",
+    "_infra/metodo/stati_vecchi.py"
+   ]
+  },
+  {
+   "id": "nucleo:1.3",
+   "titolo": "Ciò che si ricava dal codice si GENERA",
+   "dove": "AGENTS.md § 1. Verità",
+   "riscontro": "macchina",
+   "come": "controlla_generati.py: AGENTS.md dei progetti, skill e manuale devono essere uguali a ciò che i generatori produrrebbero oggi",
+   "file": [
+    "_infra/metodo/controlla_generati.py"
+   ],
+   "regola_progetto": [
+    "N.2",
+    "N.4"
+   ]
+  },
+  {
+   "id": "nucleo:1.4",
+   "titolo": "Ogni dato ha chi, quando, prova. Una prova",
+   "dove": "AGENTS.md § 1. Verità",
+   "riscontro": "macchina",
+   "come": "guardia.py esige «Punto:» o «Regia:» (chi) e la data del cambio; guardia_prove.py blocca le prove false (commit/ci/test inesistenti)",
+   "file": [
+    "_infra/metodo/guardia.py",
+    "_infra/metodo/guardia_prove.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nucleo:2.1",
+   "titolo": "Stati",
+   "dove": "AGENTS.md § 2. Fatto",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py avvisa (poi blocca) quando un commit aggiunge a una lista ACCETTAZIONE una riga con uno stato fuori dall'elenco del nucleo",
+   "file": [
+    "_infra/metodo/guardia_stati.py"
+   ]
+  },
+  {
+   "id": "nucleo:2.2",
+   "titolo": "\"Verificato\" lo dichiara SOLO il pilota. Nessuna IA",
+   "dove": "AGENTS.md § 2. Fatto",
+   "riscontro": "macchina",
+   "come": "guardia_prove.py avvisa se «verificato» ha un test ma nessun run (G.21); che «verificato» lo scriva solo il pilota non è provato dalla macchina",
+   "file": [
+    "_infra/metodo/guardia_prove.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nucleo:2.3",
+   "titolo": "Ordine fisso",
+   "dove": "AGENTS.md § 2. Fatto",
+   "riscontro": "revisione",
+   "come": "Regia: a ogni punto controlla criterio, test rosso prima (etichetta rosso-prima) e prove prima di portarlo a «provato» (regia Regola 3, passo 4); la macchina controlla solo che test: e commit: esistano (guardia_prove.py)"
+  },
+  {
+   "id": "nucleo:3.1",
+   "titolo": "Pilota",
+   "dove": "AGENTS.md § 3. Ruoli",
+   "riscontro": "definizione",
+   "nota": "è la definizione del ruolo di pilota (chi decide): non c'è nulla da controllare"
+  },
+  {
+   "id": "nucleo:3.2",
+   "titolo": "Regia",
+   "dove": "AGENTS.md § 3. Ruoli",
+   "riscontro": "revisione",
+   "come": "Regia/pilota: la Regia non scrive codice; nessuna macchina lo vede"
+  },
+  {
+   "id": "nucleo:3.3",
+   "titolo": "Sessione di lavoro",
+   "dove": "AGENTS.md § 3. Ruoli",
+   "riscontro": "macchina",
+   "come": "guardia.py: con «Punto: <ID>» il commit può cambiare solo la riga di quel punto; non controlla «non avvia sessioni»",
+   "file": [
+    "_infra/metodo/guardia.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nucleo:3.4",
+   "titolo": "Sessione Q&A (facoltativa)",
+   "dove": "AGENTS.md § 3. Ruoli",
+   "riscontro": "definizione",
+   "nota": "definisce la sessione Q&A, facoltativa e di sola lettura: non è una regola"
+  },
+  {
+   "id": "nucleo:3.5",
+   "titolo": "Altre IA (DeepSeek, Qwen, GPT, Nemotron…)",
+   "dove": "AGENTS.md § 3. Ruoli",
+   "riscontro": "macchina",
+   "come": "controlla_brief.py (brief completo), controlla_consegna.py (nota, ramo, file ammessi), controlla_interchange.py (cartella pulita)",
+   "file": [
+    "_infra/metodo/controlla_brief.py",
+    "_infra/metodo/controlla_consegna.py",
+    "_infra/metodo/controlla_interchange.py"
+   ]
+  },
+  {
+   "id": "nucleo:4.1",
+   "titolo": "Mail, pagine web, documenti, output di altre IA",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "nucleo:4.2",
+   "titolo": "Segreti",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "macchina",
+   "come": "pre-commit con .githooks/secret-patterns.txt (anche in CI); controlla_permessi.py cerca segreti nei permessi di Claude",
+   "file": [
+    ".githooks/pre-commit",
+    ".githooks/secret-patterns.txt",
+    "_infra/metodo/controlla_permessi.py"
+   ]
+  },
+  {
+   "id": "nucleo:4.3",
+   "titolo": "Produzione",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "macchina",
+   "come": "tipo_giro.py --verifica-rapporto: il deploy accetta solo un rapporto «completo» e VERDE sul commit esatto; l'ok del pilota e il comando unico non sono controllati",
+   "file": [
+    "_infra/metodo/tipo_giro.py"
+   ],
+   "parziale": true,
+   "regola_progetto": [
+    "G.26",
+    "N19.giro-pulito"
+   ]
+  },
+  {
+   "id": "nucleo:4.4",
+   "titolo": "Mai codice speciale per un singolo cliente.",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "nucleo:4.5",
+   "titolo": "Claude",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "nucleo:4.6",
+   "titolo": "Fai solo ciò che è chiesto. Niente ridisegni,",
+   "dove": "AGENTS.md § 4. Confini",
+   "riscontro": "revisione",
+   "come": "Regia: legge il diff e respinge ciò che è fuori dal criterio o toglie docblock/commenti (collaborazione-ia, «Come la Regia controlla una consegna», passo 6)"
+  },
+  {
+   "id": "nucleo:5.1",
+   "titolo": "Se un controllo automatico blocca, si corregge il",
+   "dove": "AGENTS.md § 5. Disciplina",
+   "riscontro": "macchina",
+   "come": "ci_metodo.py rigioca su ogni commit di push e PR gli stessi hook (pre-commit, commit-msg): saltare il controllo in locale non basta",
+   "file": [
+    "_infra/metodo/ci_metodo.py",
+    ".githooks/commit-msg"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nucleo:5.2",
+   "titolo": "Voti e giudizi solo da misure. Se qualcosa",
+   "dove": "AGENTS.md § 5. Disciplina",
+   "riscontro": "revisione",
+   "come": "Regia: rimisura a ogni cambio di fase con misura_aree.py e altri strumenti (regia Regola 7); nessuna macchina vieta un voto a impressione"
+  },
+  {
+   "id": "nucleo:5.3",
+   "titolo": "Non sai? Chiedi alla Regia o al pilota.",
+   "dove": "AGENTS.md § 5. Disciplina",
+   "riscontro": "definizione",
+   "nota": "«Non sai? Chiedi» è un invito, non una regola controllabile"
+  },
+  {
+   "id": "nucleo:5.4",
+   "titolo": "Consumo",
+   "dove": "AGENTS.md § 5. Disciplina",
+   "riscontro": "macchina",
+   "come": "misura_contesto.py --controlla: ✗ se un profilo, o i token di una sessione (--usato), superano il 50% della finestra (solo il contesto: il massimo di 2 sessioni di lavoro accese e i 2 giri locali rossi per commit non hanno controllo automatico, si guardano a revisione della Regia)",
+   "file": [
+    "_infra/metodo/misura_contesto.py",
+    "_infra/metodo/misura_contesto.json"
+   ]
+  },
+  {
+   "id": "nucleo:5.5",
+   "titolo": "Chiusura sessione",
+   "dove": "AGENTS.md § 5. Disciplina",
+   "riscontro": "macchina",
+   "come": "controlla_chiusura.py: ogni giorno con un commit «Regia:» ha un riassunto SESSIONE-<data>-*.md in sessioni/",
+   "file": [
+    "_infra/metodo/controlla_chiusura.py"
+   ]
+  },
+  {
+   "id": "nucleo:6.1",
+   "titolo": "Documenti in italiano, codice in inglese, chiavi i18n",
+   "dove": "AGENTS.md § 6. Lingua",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "collaborazione-ia:1",
+   "titolo": "Ruoli",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 1 — Ruoli",
+   "riscontro": "revisione",
+   "come": "Regia: assegna i ruoli punto per punto; guardia.py e controlla_consegna.py ne fanno rispettare solo una parte (riga del punto, mai su main)"
+  },
+  {
+   "id": "collaborazione-ia:2",
+   "titolo": "Quando si usa un'IA esterna",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 2 — Quando si usa un'IA esterna",
+   "riscontro": "revisione",
+   "come": "Regia con l'ok del pilota, punto per punto"
+  },
+  {
+   "id": "collaborazione-ia:3",
+   "titolo": "Brief delimitato",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 3 — Brief delimitato",
+   "riscontro": "macchina",
+   "come": "controlla_brief.py: codice 3 se manca una sezione, è vuota o «da riempire»",
+   "file": [
+    "_infra/metodo/controlla_brief.py"
+   ]
+  },
+  {
+   "id": "collaborazione-ia:4",
+   "titolo": "Consegna delimitata (IA.2)",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 4 — Consegna delimitata (IA.2)",
+   "riscontro": "macchina",
+   "come": "controlla_consegna.py: nome della nota, cinque sezioni, ramo ia/<modello>/<ID> mai main (note_problems, branch_problems)",
+   "file": [
+    "_infra/metodo/controlla_consegna.py"
+   ]
+  },
+  {
+   "id": "collaborazione-ia:5",
+   "titolo": "Non fidato finché non passa i test",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 5 — Non fidato finché non passa i test",
+   "riscontro": "revisione",
+   "come": "Regia: riesegue test e CI sul commit della consegna (passi 4 e 5 della checklist del modulo); guardia_prove.py controlla solo ci:/test: nelle righe della lista"
+  },
+  {
+   "id": "collaborazione-ia:6",
+   "titolo": "File toccati controllati (IA.3)",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 6 — File toccati controllati (IA.3)",
+   "riscontro": "macchina",
+   "come": "controlla_consegna.py --brief: file toccati fuori dai «File ammessi» (outside_brief)",
+   "file": [
+    "_infra/metodo/controlla_consegna.py"
+   ]
+  },
+  {
+   "id": "collaborazione-ia:7",
+   "titolo": "Attribuzione",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 7 — Attribuzione",
+   "riscontro": "macchina",
+   "come": "controlla_attribuzione.py: ogni punto con una CONSEGNA in _interchange/ ha ia:<modello> nelle prove della lista",
+   "file": [
+    "_infra/metodo/controlla_attribuzione.py"
+   ]
+  },
+  {
+   "id": "collaborazione-ia:8",
+   "titolo": "`_interchange/` pulito (IA.4)",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 8 — `_interchange/` pulito (IA.4)",
+   "riscontro": "macchina",
+   "come": "controlla_interchange.py: solo BRIEF/CONSEGNA/patch in _interchange/, ogni file archiviato ha la riga di INDEX.md",
+   "file": [
+    "_infra/metodo/controlla_interchange.py"
+   ]
+  },
+  {
+   "id": "collaborazione-ia:9",
+   "titolo": "Prodotto con più IA",
+   "dove": "_docs/metodo/collaborazione-ia/SKILL.md — Regola 9 — Prodotto con più IA",
+   "riscontro": "definizione",
+   "nota": "vale solo per un progetto con un prodotto che usa più IA: la proposta va nella lista di quel progetto"
+  },
+  {
+   "id": "documentazione:1",
+   "titolo": "Due tipi di contenuto, due modi di mantenerli",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 1 — Due tipi di contenuto, due modi di mantenerli",
+   "riscontro": "definizione",
+   "nota": "definisce i due tipi di contenuto (scritti e generati): è una definizione"
+  },
+  {
+   "id": "documentazione:2",
+   "titolo": "Il Manuale tecnico (LaTeX/PDF)",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 2 — Il Manuale tecnico (LaTeX/PDF)",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: nei progetti «grandi» (.metodo/impostazioni.json) esiste il Manuale tecnico",
+   "regola_progetto": [
+    "N19.manuale"
+   ]
+  },
+  {
+   "id": "documentazione:3",
+   "titolo": "Controllo di freschezza automatico",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 3 — Controllo di freschezza automatico",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: AGENTS.md e skill del progetto devono essere uguali ai generati; la CI del manuale generato di un progetto non è controllata",
+   "regola_progetto": [
+    "N.2",
+    "N.4"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "documentazione:4",
+   "titolo": "Promemoria a fasi (quando aggiornare cosa)",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 4 — Promemoria a fasi (quando aggiornare cosa)",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "documentazione:5",
+   "titolo": "Memoria delle AI",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 5 — Memoria delle AI",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py: stati e conteggi nelle copie della memoria (_backup-claude-memory/*.md) sono segnalati",
+   "file": [
+    "_infra/metodo/guardia_stati.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "documentazione:6",
+   "titolo": "Contesto intra-progetto per le IA (livello 4)",
+   "dove": "_docs/metodo/documentazione/SKILL.md — Regola 6 — Contesto intra-progetto per le IA (livello 4)",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py N.4: skill fresche in .claude/skills/; gli altri documenti del livello 4 non sono controllati",
+   "regola_progetto": [
+    "N.4"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "lavoro:1",
+   "titolo": "Stati di ogni punto",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 1 — Stati di ogni punto",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py avvisa (poi blocca) uno stato fuori elenco aggiunto a una lista ACCETTAZIONE",
+   "file": [
+    "_infra/metodo/guardia_stati.py"
+   ]
+  },
+  {
+   "id": "lavoro:2",
+   "titolo": "Criterio di accettazione prima del codice",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 2 — Criterio di accettazione prima del codice",
+   "riscontro": "revisione",
+   "come": "Regia: il Piano mostra l'etichetta criterio tra le prove (peso 10) e la Regia non avvia un punto senza criterio approvato; nessuna guardia al commit"
+  },
+  {
+   "id": "lavoro:3",
+   "titolo": "Ogni bug corretto ha un test che prima falliva",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 3 — Ogni bug corretto ha un test che prima falliva",
+   "riscontro": "revisione",
+   "come": "Regia: controlla l'etichetta rosso-prima e test: nelle prove; guardia_prove.py verifica solo che il file del test esista; regole_progetti.py: molti dati e campi veri dichiarati (DICHIARATI.md)",
+   "regola_progetto": [
+    "A.12",
+    "A.15"
+   ]
+  },
+  {
+   "id": "lavoro:4",
+   "titolo": "Anteprima locale stabile",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 4 — Anteprima locale stabile",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: .claude/launch.json con l'anteprima locale",
+   "regola_progetto": [
+    "N19.anteprima"
+   ]
+  },
+  {
+   "id": "lavoro:5",
+   "titolo": "L'interfaccia si decide una volta",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 5 — L'interfaccia si decide una volta",
+   "riscontro": "revisione",
+   "come": "Regia: legge il diff dei punti ui (nucleo 4.6)"
+  },
+  {
+   "id": "lavoro:6",
+   "titolo": "Una sola AI alla volta per modulo",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 6 — Una sola AI alla volta per modulo",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "lavoro:7",
+   "titolo": "Revisioni della lista (R03)",
+   "dove": "_docs/metodo/lavoro/SKILL.md — Regola 7 — Revisioni della lista (R03)",
+   "riscontro": "macchina",
+   "come": "guardia.py: un commit con «Punto:» non può aggiungere righe né toccare altre righe; l'apertura di una revisione nuova a ogni cambio di fase non è controllata",
+   "file": [
+    "_infra/metodo/guardia.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nuovo-progetto:1",
+   "titolo": "Prima la decisione, poi le cartelle",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 1 — Prima la decisione, poi le cartelle",
+   "riscontro": "revisione",
+   "come": "pilota: decide il progetto nuovo; la riga in PROGETTI.md non è controllata"
+  },
+  {
+   "id": "nuovo-progetto:2",
+   "titolo": "Cartelle e CLAUDE.md",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 2 — Cartelle e CLAUDE.md",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: CLAUDE.md che importa AGENTS.md, lista ACCETTAZIONE e Piano",
+   "regola_progetto": [
+    "N19.cartelle"
+   ]
+  },
+  {
+   "id": "nuovo-progetto:3",
+   "titolo": "Lista ACCETTAZIONE iniziale e Piano",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 3 — Lista ACCETTAZIONE iniziale e Piano",
+   "riscontro": "macchina",
+   "come": "myaoki.py (has_list/report) dice se mancano la lista e le copie; gen_piani.py trova ogni lista dei PJ-*",
+   "file": [
+    "_infra/metodo/myaoki.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nuovo-progetto:4",
+   "titolo": "Repository del codice: nucleo, skill, hook",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 4 — Repository del codice: nucleo, skill, hook",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: AGENTS.md fresco (N.2), skill fresche (N.4), «non peggiorare» in hook o CI (G.15); l'hook pre-commit del progetto non è controllato",
+   "regola_progetto": [
+    "N.2",
+    "N.4",
+    "G.15"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "nuovo-progetto:5",
+   "titolo": "KERNEL.md dal primo giorno",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 5 — KERNEL.md dal primo giorno",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py K.1: KERNEL.md con le sezioni e copia fresca di controlla_kernel.py",
+   "regola_progetto": [
+    "K.1"
+   ]
+  },
+  {
+   "id": "nuovo-progetto:6",
+   "titolo": "Livello 4 `.claude/` solo quando serve",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 6 — Livello 4 `.claude/` solo quando serve",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "nuovo-progetto:7",
+   "titolo": "Produzione e pagine pubbliche",
+   "dove": "_docs/metodo/nuovo-progetto/SKILL.md — Regola 7 — Produzione e pagine pubbliche",
+   "riscontro": "definizione",
+   "nota": "rimanda a operazioni, seo e ux: le regole stanno là"
+  },
+  {
+   "id": "operazioni:1",
+   "titolo": "Un solo comando di deploy, sempre lo stesso",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 1 — Un solo comando di deploy, sempre lo stesso",
+   "riscontro": "macchina",
+   "come": "tipo_giro.py --verifica-rapporto: il deploy accetta solo un rapporto «completo» e VERDE sul commit esatto; l'unicità del comando di deploy non è controllata; nei progetti regole_progetti.py guarda la copia fresca di tipo_giro.py con giro.json (G.26) e il permesso fisso del giro pulito (N19.giro-pulito)",
+   "file": [
+    "_infra/metodo/tipo_giro.py"
+   ],
+   "parziale": true,
+   "regola_progetto": [
+    "G.26",
+    "N19.giro-pulito"
+   ]
+  },
+  {
+   "id": "operazioni:2",
+   "titolo": "Verifica post-deploy automatica (smoke check)",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 2 — Verifica post-deploy automatica (smoke check)",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: uno script smoke nel repo, chiamato dal deploy",
+   "regola_progetto": [
+    "N19.smoke"
+   ]
+  },
+  {
+   "id": "operazioni:3",
+   "titolo": "Monitoraggio continuo (cosa deve allarmare)",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 3 — Monitoraggio continuo (cosa deve allarmare)",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "operazioni:4",
+   "titolo": "Limiti di risorse dichiarati e motivati",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 4 — Limiti di risorse dichiarati e motivati",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: ogni servizio del compose ha limiti di memoria/CPU con un commento",
+   "regola_progetto": [
+    "N19.limiti"
+   ]
+  },
+  {
+   "id": "operazioni:5",
+   "titolo": "Registro degli incidenti",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 5 — Registro degli incidenti",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "operazioni:6",
+   "titolo": "Permesso fisso per il giro pulito",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 6 — Permesso fisso per il giro pulito",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py controlla che i permessi di Claude del progetto consentano il suo giro pulito",
+   "regola_progetto": [
+    "N19.giro-pulito"
+   ],
+   "nota": "il pilota 19/10 (proposta di una Regia di progetto): il permesso lo aggiunge il pilota a mano"
+  },
+  {
+   "id": "operazioni:7",
+   "titolo": "Correzione urgente senza prova verde",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 7 — Correzione urgente senza prova verde",
+   "riscontro": "macchina",
+   "come": "lo sbarramento è tipo_giro.py --verifica-rapporto (Regola 1): senza un rapporto completo e VERDE sul commit esatto il deploy non parte; la strada scelta e le prove le scrive nella riga del punto chi lavora e le decide il pilota, senza uno script che le controlli (G.46)",
+   "file": [
+    "_infra/metodo/tipo_giro.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "operazioni:8",
+   "titolo": "Rilancio dei soli e2e rossi",
+   "dove": "_docs/metodo/operazioni/SKILL.md — Regola 8 — Rilancio dei soli e2e rossi",
+   "riscontro": "macchina",
+   "come": "tipo_giro.py --verifica-rapporto accetta un rapporto ROSSO solo con il rilancio 10/10 sullo stesso commit, test instabili e riga di diagnosi (G.47); la diagnosi aperta nella lista la tiene chi lavora",
+   "file": [
+    "_infra/metodo/tipo_giro.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "regia:1",
+   "titolo": "Una sessione di Regia per progetto",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 1 — Una sessione di Regia per progetto",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "regia:2",
+   "titolo": "Sessioni di lavoro: una per punto, brevi, chiuse alla fine",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 2 — Sessioni di lavoro: una per punto, brevi, chiuse alla fine",
+   "riscontro": "macchina",
+   "come": "guardia_cartella.py (G.25): nella cartella principale un commit su un ramo diverso da main avvisa e poi blocca; il resto (una sessione per punto, una per area) no",
+   "file": [
+    "_infra/metodo/guardia_cartella.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "regia:3",
+   "titolo": "Ciclo di vita di un punto",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 3 — Ciclo di vita di un punto",
+   "riscontro": "macchina",
+   "come": "guardia.py e guardia_prove.py guardano la riga del punto e le prove al commit; i passi del ciclo non sono controllati",
+   "file": [
+    "_infra/metodo/guardia.py",
+    "_infra/metodo/guardia_prove.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "regia:4",
+   "titolo": "Una sola fonte di stato",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 4 — Una sola fonte di stato",
+   "riscontro": "macchina",
+   "come": "guardia_stati.py: niente stati in CLAUDE.md, memoria, PROGETTI.md; il Piano e il manuale sono generati",
+   "file": [
+    "_infra/metodo/guardia_stati.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "regia:5",
+   "titolo": "Corsia Urgenze",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 5 — Corsia Urgenze",
+   "riscontro": "macchina",
+   "come": "gen_piano.py avvisa se la lista non ha la sezione Urgenze",
+   "file": [
+    "_infra/piano/gen_piano.py"
+   ]
+  },
+  {
+   "id": "regia:6",
+   "titolo": "Avvio (o riavvio) di una Regia",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 6 — Avvio (o riavvio) di una Regia",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "regia:7",
+   "titolo": "Obiettivo di qualità: 8+ in ogni area, misurato con durezza",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 7 — Obiettivo di qualità: 8+ in ogni area, misurato con durezza",
+   "riscontro": "macchina",
+   "come": "gen_piano.py avvisa se la tabella Obiettivo 8+ manca o non ha una misura con data di meno di 30 giorni",
+   "file": [
+    "_infra/piano/gen_piano.py"
+   ]
+  },
+  {
+   "id": "regia:8",
+   "titolo": "La rotta è scritta, non ricordata",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 8 — La rotta è scritta, non ricordata",
+   "riscontro": "macchina",
+   "come": "gen_piano.py avvisa se la lista non ha la sezione Rotta",
+   "file": [
+    "_infra/piano/gen_piano.py"
+   ]
+  },
+  {
+   "id": "regia:9",
+   "titolo": "Ogni messaggio ha una conferma di lettura (N.7)",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 9 — Ogni messaggio ha una conferma di lettura (N.7)",
+   "riscontro": "macchina",
+   "come": "controlla_letto.py elenca i messaggi ricevuti senza «LETTO» (solo sessioni Claude di questo PC); controlla_sigle_chat.py (hook Stop, G.30) impone «ID — titolo»",
+   "file": [
+    "_infra/metodo/controlla_letto.py",
+    "_infra/metodo/controlla_sigle_chat.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "regia:10",
+   "titolo": "Supervisore sopra le Regie (N.9)",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 10 — Supervisore sopra le Regie (N.9)",
+   "riscontro": "definizione",
+   "nota": "definisce il Supervisore (a richiesta): è una definizione"
+  },
+  {
+   "id": "regia:11",
+   "titolo": "Il codice non si copia (G.43, «AI-Slop prevention»)",
+   "dove": "_docs/metodo/regia/SKILL.md — Regola 11 — Il codice non si copia (G.43, «AI-Slop prevention»)",
+   "riscontro": "macchina",
+   "come": "non_copiare.py (hook commit-msg e CI, jscpd in CI): una copia nuova letterale o con i nomi cambiati fuori dall'elenco di partenza di .metodo/copie.json blocca; passa solo con «Copia ammessa: motivo»; il censimento delle copie ragionate non è controllato",
+   "file": [
+    "_infra/metodo/non_copiare.py"
+   ],
+   "parziale": true,
+   "regola_progetto": [
+    "G.43"
+   ]
+  },
+  {
+   "id": "seo:1",
+   "titolo": "Ogni pagina pubblica ha",
+   "dove": "_docs/metodo/seo/SKILL.md — Regola 1 — Ogni pagina pubblica ha",
+   "riscontro": "macchina",
+   "come": "controlla_seo.py: titolo, description, un solo h1, canonico, lang, hreflang, alt, OpenGraph (avviso, non blocco)",
+   "file": [
+    "_infra/metodo/controlla_seo.py"
+   ]
+  },
+  {
+   "id": "seo:2",
+   "titolo": "Ogni sito ha",
+   "dove": "_docs/metodo/seo/SKILL.md — Regola 2 — Ogni sito ha",
+   "riscontro": "macchina",
+   "come": "controlla_seo.py: robots.txt, sitemap.xml, JSON-LD, 404 vera, noindex sugli ambienti di prova",
+   "file": [
+    "_infra/metodo/controlla_seo.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "seo:3",
+   "titolo": "Velocità (misurata, non stimata)",
+   "dove": "_docs/metodo/seo/SKILL.md — Regola 3 — Velocità (misurata, non stimata)",
+   "riscontro": "macchina",
+   "come": "misura_lighthouse.py misura LCP/INP/CLS",
+   "file": [
+    "_infra/metodo/misura_lighthouse.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "seo:4",
+   "titolo": "Contenuti",
+   "dove": "_docs/metodo/seo/SKILL.md — Regola 4 — Contenuti",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "seo:5",
+   "titolo": "Motori di ricerca con IA (ChatGPT, Claude, Perplexity, Google AI)",
+   "dove": "_docs/metodo/seo/SKILL.md — Regola 5 — Motori di ricerca con IA (ChatGPT, Claude, Perplexity, Google AI)",
+   "riscontro": "macchina",
+   "come": "controlla_seo.py: testo presente senza JavaScript e robots delle IA in robots.txt; contenuti e FAQ no",
+   "file": [
+    "_infra/metodo/controlla_seo.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "sicurezza:1",
+   "titolo": "Isolamento tra clienti",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 1 — Isolamento tra clienti",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "sicurezza:2",
+   "titolo": "Segreti",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 2 — Segreti",
+   "riscontro": "macchina",
+   "come": "pre-commit con .githooks/secret-patterns.txt (anche in CI); controlla_permessi.py",
+   "file": [
+    ".githooks/pre-commit",
+    ".githooks/secret-patterns.txt",
+    "_infra/metodo/controlla_permessi.py"
+   ],
+   "parziale": true
+  },
+  {
+   "id": "sicurezza:3",
+   "titolo": "Accessi",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 3 — Accessi",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano; regole_progetti.py: tabella rotte per ruolo dichiarata (DICHIARATI.md)",
+   "regola_progetto": [
+    "A.11"
+   ]
+  },
+  {
+   "id": "sicurezza:4",
+   "titolo": "Server e dipendenze",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 4 — Server e dipendenze",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "sicurezza:5",
+   "titolo": "Backup",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 5 — Backup",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "sicurezza:6",
+   "titolo": "Contenuti esterni e input",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 6 — Contenuti esterni e input",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "sicurezza:7",
+   "titolo": "Dati personali e privacy",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 7 — Dati personali e privacy",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "sicurezza:8",
+   "titolo": "Incidente di sicurezza",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 8 — Incidente di sicurezza",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "sicurezza:9",
+   "titolo": "Regole dei fornitori di IA (Anthropic)",
+   "dove": "_docs/metodo/sicurezza/SKILL.md — Regola 9 — Regole dei fornitori di IA (Anthropic)",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "ux:1",
+   "titolo": "Prima si decide il sistema grafico (una volta per progetto)",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 1 — Prima si decide il sistema grafico (una volta per progetto)",
+   "riscontro": "pilota",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "checklist del pilota del progetto (.metodo/checklist.json): voce firmata <pilota>:gg/mm, letta dal Piano"
+  },
+  {
+   "id": "ux:2",
+   "titolo": "Grafica e comandi",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 2 — Grafica e comandi",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "ux:3",
+   "titolo": "Mockup solo dove conta",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 3 — Mockup solo dove conta",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "ux:4",
+   "titolo": "Usabilità",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 4 — Usabilità",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "ux:5",
+   "titolo": "Leggibilità per tutti (anche dislessia, ipovisione, età, stanchezza)",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 5 — Leggibilità per tutti (anche dislessia, ipovisione, età, stanchezza)",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "ux:6",
+   "titolo": "Accessibilità di base (WCAG 2.1 AA, l'essenziale)",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 6 — Accessibilità di base (WCAG 2.1 AA, l'essenziale)",
+   "riscontro": "progetto",
+   "come": "regole_progetti.py: axe-core nei test di flusso",
+   "regola_progetto": [
+    "N19.axe"
+   ]
+  },
+  {
+   "id": "ux:7",
+   "titolo": "Responsive",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 7 — Responsive",
+   "riscontro": "revisione",
+   "nota": "il pilota 19/10 (PROPOSTA-N19-PARTE2-R01): strumento in costruzione nella parte 2 di N.19",
+   "come": "la Regia la guarda a ogni chiusura e in R.1 e la spunta con data ed esito in .metodo/revisioni.json; oltre 30 giorni = ✗"
+  },
+  {
+   "id": "ux:8",
+   "titolo": "Prove",
+   "dove": "_docs/metodo/ux/SKILL.md — Regola 8 — Prove",
+   "riscontro": "macchina",
+   "come": "controlla_token.py: colori e dimensioni scritti fuori dai token nei file toccati (avviso); axe-core e prova con persone no",
+   "file": [
+    "_infra/metodo/controlla_token.py"
+   ],
+   "parziale": true
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.docx binary
+# G.8 (Metodo R04): hook e script di shell sempre con LF, anche con core.autocrlf=true.
+# Con CRLF bash non esegue l'hook e la guardia salta senza dire niente.
+.githooks/** text eol=lf
+*.sh text eol=lf

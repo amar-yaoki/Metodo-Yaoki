@@ -1,0 +1,36 @@
+{
+  "_nota": "M.1 (Metodo Yaoki R04). Profili di misura del contesto: cosa legge ogni tipo di sessione prima di lavorare. I numeri si generano con misura_contesto.py, non si scrivono a mano.",
+  "car_per_token": 3.5,
+  "finestra_token": 200000,
+  "soglia_percento": 50,
+  "lista": "_docs/ACCETTAZIONE-PROGETTO-R01.md",
+  "profili": {
+    "sempre": {
+      "perche": "Ciò che Claude Code carica da solo: CLAUDE.md e i suoi @import, seguiti.",
+      "ingressi": [
+        "CLAUDE.md"
+      ],
+      "obiettivo": 10000
+    },
+    "lavoro": {
+      "perche": "Sempre + il modulo lavoro (fatto e prove, AGENTS.md §7) + sessione-memoria (apertura e chiusura, AGENTS.md §5 e §7) + la riga del proprio punto (sessione-memoria, Apertura punto 3). Il brief è un dato del compito, non una regola: non si conta.",
+      "base": "sempre",
+      "file": [
+        "_docs/metodo/lavoro/SKILL.md",
+        "_docs/metodo/sessione-memoria/SKILL.md"
+      ],
+      "lista": "riga",
+      "obiettivo": 20000
+    },
+    "regia": {
+      "perche": "Sempre + i moduli regia, lavoro e sessione-memoria + la vista corta della lista (N.22: Rotta, Obiettivo 8+, urgenze e punti aperti; le righe verificate si aprono nella lista solo se servono).",
+      "base": "sempre",
+      "file": [
+        "_docs/metodo/regia/SKILL.md",
+        "_docs/metodo/lavoro/SKILL.md",
+        "_docs/metodo/sessione-memoria/SKILL.md"
+      ],
+      "lista": "vista"
+    }
+  }
+}

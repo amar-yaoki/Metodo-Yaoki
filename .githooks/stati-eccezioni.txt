@@ -1,0 +1,3 @@
+# G.7 (Metodo R04): righe ammesse anche se contengono una regola di stati-patterns.txt.
+# Una espressione regolare per riga. Solo frasi davvero stabili (regole, non stati).
+completato/risolto/100%

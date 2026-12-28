@@ -1,0 +1,27 @@
+#!/bin/bash
+# Repository documentale la radice del Metodo — guardia del Metodo Yaoki (R04, G.1) e controllo del Kernel (K.1).
+# Un commit che modifica una lista ACCETTAZIONE dichiara chi lo fa: "Punto: <ID>" oppure "Regia: <progetto>".
+# Un commit che tocca un file di KERNEL.md dichiara "Kernel: <motivo>" e porta un test.
+# Mai usare --no-verify. Regole: _infra/metodo/guardia.py, _infra/metodo/controlla_kernel.py
+# Codice 3 = blocco voluto. Ogni altro errore = controllo rotto: il commit passa con un avviso (un controllo rotto non ferma tutti).
+TOP="$(git rev-parse --show-toplevel)"
+# R.5: le frasi e gli avvisi di guasto, nella lingua della radice (senza Python); se il file manca si stampa la chiave.
+frase() { echo "script.hooks.$*"; }
+guasto() { echo "script.hooks.broken $*" >&2; }
+[ -f "$TOP/_infra/metodo/frasi.sh" ] && . "$TOP/_infra/metodo/frasi.sh"
+# Python: l'interprete lo sceglie lancia.sh in un punto solo (N.17): «py» su Windows, «python3» o «python» su Linux e in CI (G.9).
+# Metodo Yaoki, A.14: un controllo cieco si ferma. Se git non legge ciò che entra nel commit nessun controllo qui sotto vede niente.
+if ! git diff --cached --name-only > /dev/null; then
+  echo "$(frase blind what="git diff --cached")" >&2
+  exit 1
+fi
+blocked=0
+# G.43: non_copiare.py blocca una copia nuova di codice (KN.7, .metodo/copie.json); passa solo con «Copia ammessa: motivo» del pilota.
+for check in guardia.py controlla_kernel.py non_copiare.py; do
+  sh "$TOP/_infra/metodo/lancia.sh" "$TOP/_infra/metodo/$check" "$1"
+  code=$?
+  [ $code -eq 0 ] && continue
+  [ $code -eq 3 ] && { blocked=1; continue; }
+  guasto "$check" "check_${check%.py}" "$code"
+done
+exit $blocked

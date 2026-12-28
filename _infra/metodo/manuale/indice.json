@@ -1,0 +1,149 @@
+{
+  "_nota": "Index of the Metodo Yaoki manual (D.1), approved by the pilot on 19/10/2026. Only files of the public copy (D.6). It is read by _infra/metodo/gen_manuale.py.",
+  "titolo": "Metodo Yaoki — Manual",
+  "autore": "Amar Amoretti",
+  "parti": [
+    {
+      "titolo": "What it is",
+      "capitoli": [
+        {
+          "titolo": "Introduction and installation",
+          "file": [
+            "README.md"
+          ]
+        },
+        {
+          "titolo": "The core",
+          "file": [
+            "AGENTS.md"
+          ]
+        },
+        {
+          "titolo": "The ALCOA principle",
+          "file": [
+            "_docs/ALCOA.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "How the work is done",
+      "capitoli": [
+        {
+          "titolo": "Session and memory",
+          "file": [
+            "_docs/metodo/sessione-memoria/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "The Direction",
+          "file": [
+            "_docs/metodo/regia/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Work on a point and proofs",
+          "file": [
+            "_docs/metodo/lavoro/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Collaborating with other AIs",
+          "file": [
+            "_docs/metodo/collaborazione-ia/SKILL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Code and quality",
+      "capitoli": [
+        {
+          "titolo": "Kernel and FLA",
+          "file": [
+            "_docs/metodo/kernel-fla/SKILL.md",
+            "KERNEL.md"
+          ]
+        },
+        {
+          "titolo": "Code standards",
+          "file": [
+            "_docs/metodo/standard-codice/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Interfaces",
+          "file": [
+            "_docs/metodo/ux/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Public pages (SEO)",
+          "file": [
+            "_docs/metodo/seo/SKILL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Projects and production",
+      "capitoli": [
+        {
+          "titolo": "Folder structure and documents",
+          "file": [
+            "_docs/metodo/struttura/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "A new project",
+          "file": [
+            "_docs/metodo/nuovo-progetto/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Production",
+          "file": [
+            "_docs/metodo/operazioni/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Security",
+          "file": [
+            "_docs/metodo/sicurezza/SKILL.md"
+          ]
+        },
+        {
+          "titolo": "Documentation and decisions",
+          "file": [
+            "_docs/metodo/documentazione/SKILL.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "appendici": [
+    {
+      "titolo": "FLA, full text",
+      "file": [
+        "_docs/FLA.md"
+      ]
+    },
+    {
+      "titolo": "Brief template for external AIs",
+      "file": [
+        "_docs/metodo/collaborazione-ia/BRIEF.md"
+      ]
+    },
+    {
+      "titolo": "License",
+      "file": [
+        "LICENSE"
+      ]
+    },
+    {
+      "titolo": "Start with myaoki.py",
+      "file": [],
+      "testo": "The script `_infra/metodo/myaoki.py` (point N.15) opens the Plan of the project you are in and aligns the copies of the Metodo; you start it with `/myaoki` or with the command written in the README."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_nota": "X.1 (lista METODO): ogni regola scritta sta in un posto solo. «casa» = l'unico file dove la regola è scritta (una riga); null = da nessuna parte. Le frasi sono espressioni regolari, una riga che le contiene conta come copia. «regola» = la voce di NAMES in controlla_doppioni.py (R.5).",
+  "file": ["AGENTS.md", "CLAUDE.md", "_docs/metodo/*/SKILL.md", "_docs/metodo/collaborazione-ia/BRIEF.md"],
+  "regole": [
+    {"regola": "only_pilot_verifies", "casa": "AGENTS.md",
+     "frase": "(?i)verificat.{0,25}solo il pilota|unico che dichiara.{0,5}verificat"},
+    {"regola": "no_verify", "casa": "AGENTS.md",
+     "frase": "--no-verify"},
+    {"regola": "work_session", "casa": "AGENTS.md",
+     "frase": "(?i)non avvia (altre )?sessioni|solo la (sua )?riga|nota (finale )?alla regia\\W{0,4}(e )?(si ferma|stop)"},
+    {"regola": "open_sessions", "casa": "AGENTS.md",
+     "frase": "(?i)sessioni accese|al massimo \\W{0,2}due\\W{0,2} in tutto"},
+    {"regola": "note_for_direction", "casa": "_docs/metodo/regia/SKILL.md",
+     "frase": "(?i)comincia con\\W{0,4}NOTA PER LA REGIA"},
+    {"regola": "own_files", "casa": "_docs/metodo/struttura/SKILL.md",
+     "frase": "(?i)propri file, per nome"},
+    {"regola": "copy_allowed", "casa": "_docs/metodo/regia/SKILL.md",
+     "frase": "(?i)copia ammessa: motivo"},
+    {"regola": "no_add_all", "casa": null,
+     "frase": "git add -A"}
+  ]
+}

@@ -1,0 +1,222 @@
+/* Stile del Metodo Yaoki. Valori copiati il 22/10/2026 dal sistema grafico di un progetto del pilota; da qui in poi questo file è la fonte. */
+
+/* ---------- valori: colori, raggi, ombra, carattere ----------
+   Tavolozza «Washi» (chiaro per difetto, scuro secondo il sistema). Un solo posto per i colori:
+   le classi qui sotto leggono solo queste variabili. */
+:root {
+  color-scheme: light dark;
+  --y-bg: #F6F5F2;
+  --y-surface: #FFFFFF;
+  --y-surface-2: #F1EFEB;
+  --y-line: #E5E2DB;
+  --y-line-2: #D6D2C9;
+  --y-ink: #22252A;
+  --y-ink-2: #5A6068;
+  --y-btn: #2F4B7C;
+  --y-btn-ink: #FFFFFF;
+  --y-link: var(--y-btn);
+  --y-danger: #9B2217;
+  --y-danger-ink: #FFFFFF;
+  --y-ok: #3A7050;
+  --y-warn: #8A5A00;  /* ambra: avvisi e «attende te» (nessun ambra della palette del prodotto regge il contrasto AA come testo) */
+  --y-shadow: 0 1px 2px rgba(40, 36, 30, .05), 0 6px 18px rgba(40, 36, 30, .12);
+  --y-radius-s: 8px;
+  --y-radius-m: 12px;
+  --y-radius-l: 16px;
+  --y-pill: 999px;
+  --y-font: 'Inter', system-ui, "Segoe UI", sans-serif;
+  --y-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --y-bg: #161A2A;
+    --y-surface: #1F2437;
+    --y-surface-2: #272D43;
+    --y-line: #333A54;
+    --y-line-2: #434B69;
+    --y-ink: #F1ECE4;
+    --y-ink-2: #BEBACB;
+    --y-btn: #A9BDE6;
+    --y-btn-ink: #14213D;
+    --y-link: var(--y-btn);
+    --y-danger: #E1B1B1;
+    --y-danger-ink: #3A1212;
+    --y-ok: #22c55e;
+    --y-warn: #FBBF24;
+    --y-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .4);
+  }
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 24px 16px 40px;
+  background: var(--y-bg);
+  color: var(--y-ink);
+  font-family: var(--y-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.y-page { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.25; }
+h2 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.35; }
+h3 { margin: 16px 0 4px; font-size: 1rem; line-height: 1.35; }
+p { margin: 8px 0; }
+a { color: var(--y-link); }
+code { font-family: var(--y-mono); font-size: .9em; background: var(--y-surface-2); padding: 0 4px; border-radius: 4px; }
+
+/* ---------- schede (`.y-card` è la scheda; i riquadri della pagina) ---------- */
+.y-card {
+  background: var(--y-surface);
+  border: 1px solid var(--y-line);
+  border-radius: var(--y-radius-m);
+  box-shadow: var(--y-shadow);
+  padding: 20px;
+  margin: 16px 0;
+}
+.y-card--flat { box-shadow: none; }
+
+/* ---------- pulsanti: un ruolo per pulsante ---------- */
+.y-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--y-pill);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  background: var(--y-btn);
+  color: var(--y-btn-ink);
+  transition: background-color .12s, filter .12s;
+}
+.y-btn:hover { filter: brightness(1.08); }
+.y-btn:focus-visible { outline: 3px solid var(--y-link); outline-offset: 2px; }
+.y-btn[disabled] { opacity: .55; cursor: not-allowed; }
+.y-btn--secondary { background: var(--y-surface); color: var(--y-ink); border-color: var(--y-line-2); }
+.y-btn--secondary:hover { background: var(--y-surface-2); filter: none; }
+.y-btn--danger { background: var(--y-danger); color: var(--y-danger-ink); }
+@media (pointer: coarse) { .y-btn { min-height: 44px; } }
+
+/* ---------- campi ---------- */
+.y-field { margin: 12px 0; }
+.y-label { display: block; margin: 0 0 4px; font-weight: 600; }
+.y-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 16px;
+  font: inherit;
+  background: var(--y-surface);
+  color: var(--y-ink);
+  border: 1px solid var(--y-line-2);
+  border-radius: var(--y-radius-s);
+}
+.y-input:focus { outline: none; border-color: var(--y-link); box-shadow: 0 0 0 3px var(--y-link); }
+
+/* ---------- etichette di stato ---------- */
+.y-tag-ok, .y-tag-ko {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: var(--y-pill);
+  border: 1px solid currentColor;
+  background: var(--y-surface-2);
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.y-tag-ok { color: var(--y-ok); }
+.y-tag-ko { color: var(--y-danger); }
+
+/* ---------- testo secondario e blocchi di testo ---------- */
+.y-muted { color: var(--y-ink-2); font-size: .875rem; }
+.y-pre {
+  margin: 8px 0;
+  padding: 12px;
+  background: var(--y-surface-2);
+  color: var(--y-ink);
+  border: 1px solid var(--y-line);
+  border-radius: var(--y-radius-s);
+  font-family: var(--y-mono);
+  font-size: .875rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.y-list { margin: 8px 0; padding-left: 20px; }
+.y-list li { margin: 4px 0; }
+.errore { color: var(--y-danger); font-weight: 600; }
+.conferma { font-weight: 700; }
+
+/* ---------- schede della pagina (radio + :checked, senza JavaScript) ---------- */
+.y-tab-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.y-tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.y-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--y-pill);
+  border: 1px solid var(--y-line-2);
+  background: var(--y-surface);
+  color: var(--y-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.y-tab:hover { background: var(--y-surface-2); }
+.y-tab-input:focus-visible ~ .y-tabs-bar .y-tab { outline: 3px solid var(--y-link); outline-offset: 2px; }
+.y-tab-panel { display: none; }
+#scheda-impostazioni:checked ~ .y-tabs-bar label[for="scheda-impostazioni"],
+#scheda-pagella:checked ~ .y-tabs-bar label[for="scheda-pagella"],
+#scheda-allineamento:checked ~ .y-tabs-bar label[for="scheda-allineamento"],
+#scheda-metodo:checked ~ .y-tabs-bar label[for="scheda-metodo"] { background: var(--y-btn); color: var(--y-btn-ink); border-color: var(--y-btn); }
+#scheda-impostazioni:checked ~ .y-tabs-body #impostazioni,
+#scheda-pagella:checked ~ .y-tabs-body #pagella,
+#scheda-allineamento:checked ~ .y-tabs-body #allineamento,
+#scheda-metodo:checked ~ .y-tabs-body #metodo { display: block; }
+
+/* ---------- avanzamento della pagella (N.27): fasi vere, niente percentuali inventate ---------- */
+.y-phasebar { display: flex; gap: 6px; margin: 12px 0; }
+.y-phase { flex: 1; height: 8px; border-radius: var(--y-pill); background: var(--y-line); }
+.y-phase--done { background: var(--y-ok); }
+.y-phase--now { background: var(--y-link); }
+@media (prefers-reduced-motion: no-preference) {
+  .y-phase--now { animation: y-lavoro 1.6s ease-in-out infinite; }
+  @keyframes y-lavoro { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+}
+.y-steps { margin: 8px 0; padding-left: 20px; }
+.y-step { margin: 4px 0; color: var(--y-ink-2); }
+.y-step--done { color: var(--y-ok); }
+.y-step--now { color: var(--y-ink); font-weight: 600; }
+
+/* ---------- Il personaggio del Metodo (N.33) ----------
+   Le forme sono quelle del disegno del personaggio, i colori sono solo i token --y-* qui sopra: nel disegno non
+   c'è nessun esadecimale. Il disegno è decorativo (`aria-hidden`): la parola gli sta sempre accanto, e `.y-msg` è
+   solo la riga che li mette uno accanto all'altra. */
+.y-char { width: 2.25rem; height: 2.25rem; overflow: visible; flex: none; vertical-align: middle; }
+.y-char__st { fill: none; stroke: var(--y-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.y-char__fd { fill: var(--y-ink); }
+.y-char__fl { fill: var(--y-surface-2); stroke: var(--y-ink); stroke-width: 3; }
+.y-char__wt { fill: var(--y-surface); stroke: var(--y-ink); stroke-width: 3; }
+.y-char__ear { fill: var(--y-line-2); opacity: .55; stroke: none; }
+.y-char__gem { fill: var(--y-ink-2); stroke: none; }
+.y-char__lens { fill: var(--y-surface); fill-opacity: .55; }
+.y-char__tear { fill: var(--y-link); opacity: .6; stroke: none; }
+.y-msg { display: flex; gap: 8px; align-items: flex-start; }
+.y-msg > div { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- stretto (telefono, 375 px) ---------- */
+@media (max-width: 480px) {
+  body { padding: 16px 12px 32px; }
+  .y-card { padding: 14px; }
+  .y-tab { padding: 0 12px; }
+  .y-btn { width: 100%; }
+  h1 { font-size: 1.3rem; }
+}
