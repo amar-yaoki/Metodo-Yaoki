@@ -97,6 +97,8 @@ jobs:
         if: steps.salto.outputs.salta != 'true' && steps.tipo.outputs.documenti != 'true'
         run: |
           python -m pip install --quiet pytest pytest-xdist==3.6.1 pyyaml ruff radon lizard shellcheck-py
+          # R.1: come dice il README; `py` può scegliere un Python diverso da quello di setup-python
+          sh _infra/metodo/lancia.sh -m pip install --quiet pytest pytest-xdist pyyaml ruff radon lizard shellcheck-py
           python -m pytest -q _infra/metodo/tests _infra/piano/tests -n auto
 
       - name: New copies with jscpd (G.43)

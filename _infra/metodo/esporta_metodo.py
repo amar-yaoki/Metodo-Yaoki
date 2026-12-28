@@ -248,11 +248,17 @@ def scambia(dest: Path) -> None:
             f.write_bytes(f.read_bytes().replace(vecchio.encode(), nuovo.encode()))
 
 
+def scrivi(target: Path, source: Path, data: bytes) -> None:
+    """Scrive il file e tiene il permesso di esecuzione dell'originale: senza, Linux e Mac ignorano in silenzio gli hook della copia (R.1)."""
+    target.write_bytes(data)
+    target.chmod(target.stat().st_mode | (source.stat().st_mode & 0o111))
+
+
 def copy_file(dest: Path, rel: str, nome: str | None = None, riscrittura: str | None = None) -> None:
     """Copia un file dell'elenco ammesso, byte per byte, con il nome pubblico (N.56: il README inglese è `README.md`)."""
     target = dest / (nome or rel)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(contenuto(riscrittura or rel, ROOT / rel))
+    scrivi(target, ROOT / rel, contenuto(riscrittura or rel, ROOT / rel))
 
 
 def copy_dir(dest: Path, rel: str, counts: dict) -> None:
@@ -264,7 +270,7 @@ def copy_dir(dest: Path, rel: str, counts: dict) -> None:
         for name in sorted(filenames):
             if (here / name).as_posix() in SKIP_FILES or name.endswith((".pyc", ".pyo")):
                 continue
-            (dest / here / name).write_bytes(contenuto((here / name).as_posix(), ROOT / here / name))
+            scrivi(dest / here / name, ROOT / here / name, contenuto((here / name).as_posix(), ROOT / here / name))
             rel_file = (here / name).as_posix()
             counts[group(rel_file)] = counts.get(group(rel_file), 0) + 1
 
