@@ -4,7 +4,7 @@
 
 **The AI writes. A machine checks the proofs. Only a person says "verified".**
 
-> **v1.0 beta** · free to use and to change, just name the author · advice is welcome: [open an issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
+> **v1.0 beta** · free to use and to change, just name the author, Amar Amoretti · advice is welcome: [open an issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
 > 七転び八起き — fall seven times, get up eight.
 
 <a href="#why-it-exists">Why</a> · <a href="#what-it-does-today-v1">What it does today</a> · <a href="#compared-with-the-usual-ways">Compared with other ways</a> · <a href="#where-it-is-going-v2">Where it is going</a> · <a href="#limits-said-plainly">Limits</a> · <a href="#install-once-on-a-new-pc">Install</a>

@@ -1,4 +1,4 @@
-"""R.1, presentazione (Amar 29/12): la pagina pubblica dice «beta», mostra il disegno della v2 come progetto e si legge in due lingue.
+"""R.1, presentazione (pilota, 29/12): la pagina pubblica dice «beta», mostra il disegno della v2 come progetto e si legge in due lingue.
 
 Vale nel banco di lavoro e nella copia; i rimandi si guardano anche nella copia esportata, dove i README cambiano nome.
 """
