@@ -37,6 +37,8 @@ FILES = [
     "_docs/FLA.en.md",
     "_docs/SIGLE.md",
     "_docs/SIGLE.en.md",
+    "_docs/metodo-v2-star.svg",
+    "_docs/metodo-v2-stella.svg",
 ]
 DIRS = [
     "_docs/metodo",
@@ -85,8 +87,10 @@ def readme(root: Path = ROOT) -> dict[str, Path]:
 
 # R.5: nella copia l'inglese prende il nome principale e l'italiano diventa `.it.md` (i nomi li dice `originali.py`). Le
 # porte generate dei due README puntano ciascuna alle skill della sua lingua, e alle sigle spiegate (R.8).
-LINK_README = {"README.md": (("SKILL.en.md", "SKILL.md"), ("/SIGLE.en.md", "/SIGLE.md")),
-               "README.it.md": (("/SKILL.md", "/SKILL.it.md"), ("/SIGLE.md", "/SIGLE.it.md"))}
+LINK_README = {"README.md": (("SKILL.en.md", "SKILL.md"), ("/SIGLE.en.md", "/SIGLE.md"),
+                             ('href="README.md"', 'href="README.it.md"')),
+               "README.it.md": (("/SKILL.md", "/SKILL.it.md"), ("/SIGLE.md", "/SIGLE.it.md"),
+                                ('href="README.en.md"', 'href="README.md"'))}
 
 # N.35: i file che AGENTS.md e le skill citano ma che restano nel banco di lavoro (dati del pilota): nella copia nasce un
 # modello vuoto, con la sola intestazione e una riga che dice a cosa serve. La parola «modello vuoto» li fa riconoscere

@@ -7,6 +7,7 @@ Infine il controllo per la CI e il Piano (--range) elenca i commit del kernel. I
 Uso (dalla radice del Metodo):
     sh _infra/metodo/lancia.sh _infra/metodo/prova_kernel.py
 """
+import json
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,7 @@ def setup(repo: Path, with_kernel: bool) -> None:
         (copy.parent / name).write_text((Path(ck.__file__).parent / name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     if originali.scambiata(ROOT):  # the public copy speaks English: so does the trial repository
         (repo.parent / originali.SEGNO).write_text("", encoding="utf-8")
+    (copy.parent / "impostazioni.json").write_text(json.dumps({"lingua": originali.lingua_scelta(ROOT)}), encoding="utf-8")
     (repo / ".git" / "hooks" / "commit-msg").write_text(HOOK, encoding="utf-8", newline="\n")
     (repo / ".git" / "hooks" / "commit-msg").chmod(0o755)
     files = {"core/calcolo.py": "1\n", "tests/test_calcolo.py": "1\n"}

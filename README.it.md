@@ -1,8 +1,65 @@
-# Metodo Yaoki — guida di installazione
+# Metodo Yaoki
 
-Il Metodo Yaoki è un modo di lavorare con le IA in cui lo stato dei lavori sta in **un solo posto**, ogni prova la controlla una macchina e "verificato" lo dice solo una persona. Questo repository contiene le regole, gli script che le fanno rispettare e i documenti dei tuoi progetti. Il **codice** dei progetti sta nei loro repository. **Mai segreti** qui: il pre-commit li blocca.
+<a href="README.md">English</a>
+
+**L'IA scrive. Una macchina controlla le prove. Solo una persona dice «verificato».**
+
+> **v1.0 beta** · gratis, da usare e da modificare, basta citare l'autore · i consigli sono benvenuti: [apri una issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
+> 七転び八起き — cadi sette volte, rialzati otto.
+
+<a href="#perché-esiste">Perché</a> · <a href="#che-cosa-fa-oggi-v1">Che cosa fa oggi</a> · <a href="#rispetto-ai-modi-più-comuni">Rispetto agli altri modi</a> · <a href="#dove-va-v2">Dove va</a> · <a href="#limiti-detti-chiari">Limiti</a> · <a href="#installare-una-volta-su-un-pc-nuovo">Installare</a>
+
+## Perché esiste
+Le IA sono veloci, e dicono «fatto» anche quando non è vero. Chi costruisce software con loro finisce per farsi sempre le stesse domande: è finito davvero? chi l'ha controllato? dove eravamo rimasti ieri?
+
+Il Metodo Yaoki è un modo di lavorare, con gli script che lo fanno rispettare. È nato dagli errori fatti costruendo progetti veri con le IA, per non ripeterli.
+
+## Che cosa fa oggi (v1)
+- **Una sola lista dice a che punto è il lavoro.** Niente stati sparsi tra chat, appunti e memorie.
+- **«Provato» vuole una prova.** Il lavoro indica un commit o un test: se non esiste, il commit si ferma.
+- **«Verificato» lo dice solo una persona.** La regola è scritta per ogni IA, e la firma resta nella lista.
+- **I segreti si fermano prima del commit**, quando somigliano a una password o a una chiave.
+- **L'IA legge poco.** Un nucleo corto sempre, i 13 moduli solo quando servono.
+- **Non sei legato a una sola IA.** Le regole sono testo semplice e i controlli sono hook di Git. Claude Code è la più collegata; le altre lavorano con un brief scritto.
+- **Si torna indietro.** Un comando lo toglie da un progetto e rimette i file com'erano.
+
+## Rispetto ai modi più comuni
+| | Solo chat | Un file di regole | Strumenti che partono da una specifica | Metodo Yaoki |
+|---|---|---|---|---|
+| Dove sta lo stato del lavoro | nella conversazione | di solito da nessuna parte | nei documenti della specifica | in una lista sola, in Git |
+| Chi dice che è finito | l'IA | l'IA | spesso una persona, passo per passo | la macchina controlla la prova, una persona firma |
+| Se l'IA salta una regola | non se ne accorge nessuno | te ne accorgi se rileggi | dipende dallo strumento | le regole controllate fermano il commit |
+| Fatica per cominciare | nessuna | pochi minuti | media | **la più alta** |
+
+La tabella descrive come funzionano di solito questi modi: i singoli strumenti possono essere diversi. **Non abbiamo misure** che provino che il Metodo Yaoki dia risultati migliori degli altri. Se lo provi, è il consiglio che ci serve di più.
+
+**Non fa per te se** scrivi uno script usa e getta o un prototipo veloce: chiede più passi all'inizio per avere meno errori dopo.
+
+## Dove va (v2)
+Il disegno è il **progetto della v2, non quello che installi oggi**.
+
+<img src="_docs/metodo-v2-stella.svg" alt="Progetto della v2: un nucleo al centro, i servizi intorno, le prove che tornano e un recinto di controlli intorno a tutto" width="900">
+
+| | v1, oggi | v2, in progetto |
+|---|---|---|
+| Nucleo | corto, caricato sempre | lo stesso, con un tetto di lunghezza |
+| Moduli | 13, alcuni ne richiamano altri | servizi che non si chiamano tra loro, tranne la guida d'avvio |
+| Script | tutti in una cartella | ognuno appartiene a un solo servizio |
+| Controlli | sui commit, sui push su `main` e in CI | più regole controllate da una macchina, e una prova prima di ogni uscita |
+| Regole | cresciute a ogni errore | per ognuna che entra, si guarda quale può uscire |
+
+La v2 comincia dopo che qualcuno ha usato davvero la v1: quello che ci dite decide che cosa resta.
+
+## Limiti, detti chiari
+- **È una beta di un solo autore.** Nessuno fuori l'ha ancora usato a lungo.
+- **Meno della metà delle regole la controlla una macchina.** Le altre dipendono da chi lavora.
+- **Un controllo locale si può saltare apposta**, se uno vuole: per questo la CI li ripete.
+- **Alcune parole restano in italiano** anche nella versione inglese, per esempio gli stati `provato` e `verificato`. Sono spiegate nelle [sigle](_docs/SIGLE.it.md).
+- **I test girano su Windows, Linux e Mac** nella CI. A mano è stato usato solo su Windows.
 
 ## Come è fatto (cosa richiama cosa)
+Il Metodo Yaoki è un modo di lavorare con le IA in cui lo stato dei lavori sta in **un solo posto**, ogni prova la controlla una macchina e "verificato" lo dice solo una persona. Questo repository contiene le regole, gli script che le fanno rispettare e i documenti dei tuoi progetti. Il **codice** dei progetti sta nei loro repository. **Mai segreti** qui: il pre-commit li blocca.
+
 - `AGENTS.md` è il **nucleo**: lo legge sempre ogni IA, in poche righe, e rimanda ai moduli. `CLAUDE.md` lo importa per Claude Code.
 - I **moduli** stanno in `_docs/metodo/<nome>/SKILL.it.md` (regia, lavoro, sessione-memoria, sicurezza…). Le copie che le IA caricano stanno in `.claude/skills/` e si generano, non si scrivono a mano.
 - La **lista ACCETTAZIONE** di un progetto (`_docs/ACCETTAZIONE-*.md`, o `PJ-<nome>/docs/internal/…`) è la sola fonte dello stato dei lavori. Il **Piano** è la pagina generata da quella lista.
