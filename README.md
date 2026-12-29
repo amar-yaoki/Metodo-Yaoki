@@ -1,8 +1,65 @@
-# Metodo Yaoki — installation guide
+# Metodo Yaoki
 
-Metodo Yaoki is a way of working with AIs where the state of the work lives in **one single place**, a machine checks every proof, and only a person says "verified". This repository holds the rules, the scripts that enforce them and the documents of your projects. The **code** of the projects lives in their own repositories. **No secrets** here: the pre-commit hook blocks them.
+<a href="README.it.md">Italiano</a>
+
+**The AI writes. A machine checks the proofs. Only a person says "verified".**
+
+> **v1.0 beta** · free to use and to change, just name the author · advice is welcome: [open an issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
+> 七転び八起き — fall seven times, get up eight.
+
+<a href="#why-it-exists">Why</a> · <a href="#what-it-does-today-v1">What it does today</a> · <a href="#compared-with-the-usual-ways">Compared with other ways</a> · <a href="#where-it-is-going-v2">Where it is going</a> · <a href="#limits-said-plainly">Limits</a> · <a href="#install-once-on-a-new-pc">Install</a>
+
+## Why it exists
+AIs are fast, and they say "done" even when it is not true. Whoever builds software with them ends up asking the same questions: is it really finished? who checked it? where did we stop yesterday?
+
+Metodo Yaoki is a way of working, plus the scripts that enforce it. It was born from the mistakes made while building real projects with AIs, so as not to repeat them.
+
+## What it does today (v1)
+- **One list says where the work stands.** No states scattered in chats, notes and memories.
+- **"Proven" needs a proof.** The job names a commit or a test: if it does not exist, the commit is stopped.
+- **"Verified" is said only by a person.** The rule is written for every AI, and the signature stays in the list.
+- **Secrets are stopped before the commit**, when they look like a password or a key.
+- **The AI reads little.** A short core always, the 13 modules only when they are needed.
+- **You are not tied to one AI.** The rules are plain text and the checks are Git hooks. Claude Code is the best connected; the others work from a written brief.
+- **You can go back.** One command removes it from a project and puts your files back as they were.
+
+## Compared with the usual ways
+| | Only chat | A file of rules | Tools that start from a specification | Metodo Yaoki |
+|---|---|---|---|---|
+| Where the state of the work is | in the conversation | usually nowhere | in the documents of the specification | in one list, in Git |
+| Who says it is finished | the AI | the AI | often a person, step by step | the machine checks the proof, a person signs |
+| If the AI skips a rule | nobody notices | you notice, if you reread | it depends on the tool | the checked rules stop the commit |
+| Effort to start | none | a few minutes | medium | **the highest** |
+
+The table describes how these ways usually work: single tools can differ. We have **no measurement** that proves Metodo Yaoki gives better results than the others. If you try it, that is the feedback we need most.
+
+**It is not for you if** you are writing a throwaway script or a quick prototype: it asks for more steps at the start to have fewer mistakes later.
+
+## Where it is going (v2)
+The drawing is the **plan for v2, not what you install today**.
+
+<img src="_docs/metodo-v2-star.svg" alt="Plan for v2: a core in the middle, the services around it, the proofs that come back, and a fence of checks around everything" width="900">
+
+| | v1, today | v2, planned |
+|---|---|---|
+| Core | short, always loaded | the same, with a length limit |
+| Modules | 13, a few of them call others | services that do not call each other, except the start guide |
+| Scripts | all in one folder | each one belongs to a single service |
+| Checks | on commits, on pushes to `main` and in CI | more rules checked by a machine, and a proof before every way out |
+| Rules | they grew with every mistake | for each one that enters, we look at which can leave |
+
+v2 starts after people have really used v1: what you tell us decides what stays.
+
+## Limits, said plainly
+- **It is a beta by one author.** Nobody outside has used it for long yet.
+- **Less than half of the rules are checked by a machine.** The others depend on whoever works.
+- **A local check can be skipped on purpose** by whoever wants to: for this reason the CI repeats the checks.
+- **Some words stay in Italian**, for example the states `provato` (proven) and `verificato` (verified). They are explained in the [glossary](_docs/SIGLE.md).
+- **The tests run on Windows, Linux and Mac** in the CI. By hand it has been used only on Windows.
 
 ## How it is made (what calls what)
+Metodo Yaoki is a way of working with AIs where the state of the work lives in **one single place**, a machine checks every proof, and only a person says "verified". This repository holds the rules, the scripts that enforce them and the documents of your projects. The **code** of the projects lives in their own repositories. **No secrets** here: the pre-commit hook blocks them.
+
 - `AGENTS.md` is the **core**: every AI always reads it, in a few lines, and it points to the modules. `CLAUDE.md` imports it for Claude Code.
 - The **modules** live in `_docs/metodo/<nome>/SKILL.md` (regia, lavoro, sessione-memoria, sicurezza…). The copies that the AIs load live in `.claude/skills/` and are generated, not written by hand.
 - The **ACCEPTANCE list** of a project (`_docs/ACCETTAZIONE-*.md`, or `PJ-<nome>/docs/internal/…`) is the only source of the state of the work. The **Plan** is the page generated from that list.

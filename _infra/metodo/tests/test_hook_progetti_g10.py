@@ -57,3 +57,8 @@ def test_hook_written_on_disk_is_executable_and_really_blocks(tmp_path):
     direct = subprocess.run([sys.executable, str(repo / ".metodo" / "controlla_kernel.py"), str(msg)],
                             cwd=repo, capture_output=True, text=True)
     assert direct.returncode == 3, direct.stdout + direct.stderr
+
+
+def test_la_prova_del_pilota_del_kernel_riesce():
+    """R.1: the trial project speaks the language of this root; without it the trial looked for Italian words in English messages."""
+    assert prova_kernel.main() == 0
