@@ -4,7 +4,7 @@
 
 **L'IA scrive. Una macchina controlla le prove. Solo una persona dice «verificato».**
 
-> **v1.0 beta** · gratis, da usare e da modificare, basta citare l'autore · i consigli sono benvenuti: [apri una issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
+> **v1.0 beta** · gratis, da usare e da modificare, basta citare l'autore, Amar Amoretti · i consigli sono benvenuti: [apri una issue](https://github.com/amar-yaoki/Metodo-Yaoki/issues)<br>
 > 七転び八起き — cadi sette volte, rialzati otto.
 
 <a href="#perché-esiste">Perché</a> · <a href="#che-cosa-fa-oggi-v1">Che cosa fa oggi</a> · <a href="#rispetto-ai-modi-più-comuni">Rispetto agli altri modi</a> · <a href="#dove-va-v2">Dove va</a> · <a href="#limiti-detti-chiari">Limiti</a> · <a href="#installare-una-volta-su-un-pc-nuovo">Installare</a>
