@@ -75,10 +75,11 @@ def test_il_programma_installato_fuori_dal_path_si_trova(tmp_path, monkeypatch):
 
 
 def test_il_readme_chiede_i_programmi_tra_quelli_che_servono():
+    """Installed by the launcher (R.1): with two Pythons on the PC a bare `pip` can fill the one that the Metodo does not use."""
     for lang in ("it", "en"):
         text = originali.percorso(ROOT, "README.md", lang).read_text(encoding="utf-8")
         line = next(r for r in text.splitlines() if "pip install pytest" in r)
-        command = re.search(r"`pip install (pytest [^`]*)`", line).group(1).split()
+        command = re.search(r"`sh _infra/metodo/lancia\.sh -m pip install (pytest [^`]*)`", line).group(1).split()
         assert {"ruff", "radon", "lizard", "shellcheck-py"} <= set(command), (lang, command)
 
 

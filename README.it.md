@@ -11,7 +11,7 @@ Il Metodo Yaoki è un modo di lavorare con le IA in cui lo stato dei lavori sta 
 - Non è una scorciatoia: il Metodo chiede più passi all'inizio per avere meno errori dopo. L'IA legge sempre solo il nucleo; gli altri moduli li apre quando servono.
 
 ## Installare (una volta, su un PC nuovo)
-Servono Git, Python 3.10 o più recente, `pytest`, `pytest-xdist`, `pyyaml` e i programmi che misurano il codice, `ruff`, `radon`, `lizard` e `shellcheck` (`pip install pytest pytest-xdist pyyaml ruff radon lizard shellcheck-py`). Se ne manca uno e il progetto ha codice da misurare, «non peggiorare» ferma il commit e dice come installarlo.
+Servono Git, Python 3.10 o più recente, `pytest`, `pytest-xdist`, `pyyaml` e i programmi che misurano il codice, `ruff`, `radon`, `lizard` e `shellcheck` (dentro la cartella del Metodo: `sh _infra/metodo/lancia.sh -m pip install pytest pytest-xdist pyyaml ruff radon lizard shellcheck-py`, così finiscono nel Python che il Metodo usa, anche se sul PC ce n'è più di uno). Se ne manca uno e il progetto ha codice da misurare, «non peggiorare» ferma il commit e dice come installarlo.
 I comandi usano `sh`: su Windows lanciali da **Git Bash**; da **PowerShell** `sh` non è nel PATH, scrivi il percorso intero (`& 'C:\Program Files\Git\bin\sh.exe' _infra/metodo/lancia.sh ...`) oppure aggiungi `C:\Program Files\Git\bin` al PATH.
 Dove è provato: su **Windows** sì (dove il Metodo è nato); su **Linux** in CI (`ubuntu-latest`; la data dell'ultima prova sta nella CI del repository); su **Mac** nella CI (`macos-latest`); l'autore non l'ha provato a mano.
 1. Clona il repository (hai una copia senza clone? vedi sotto) e attiva i controlli: `git config core.hooksPath .githooks` (blocca segreti, prove false e manuale non rigenerato).
